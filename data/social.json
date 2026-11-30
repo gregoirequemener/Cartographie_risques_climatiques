@@ -1,0 +1,786 @@
+{
+ "_doc": "Mouvements sociaux (manifestations) des réseaux français, tenu à la main. Clé : nom du réseau affiché dans la carte. statut : region (préfecture de région), pref (préfecture), sspref (sous-préfecture) ou autre ; pop : population municipale arrondie de la ville principale (Insee) ; lieux : points de départ et parcours des cortèges (t : point ou parcours ; doc : true si une source le documente, false pour un centre-ville présumé ; pts : [lat, lon], géocodés avec OpenStreetMap Nominatim) ; transport : perturbations du réseau relevées ; refs : sources locales (d : date, l : libellé, u : adresse testée en novembre 2026). national : grands mouvements de référence.",
+ "national": [
+  {
+   "d": "2016",
+   "l": "Loi Travail : journées de grève et de manifestation de mars à septembre 2016",
+   "u": "https://fr.wikipedia.org/wiki/Mouvement_contre_la_loi_Travail"
+  },
+  {
+   "d": "2018–2019",
+   "l": "Gilets jaunes : blocages et manifestations tous les samedis à partir du 17 novembre 2018",
+   "u": "https://fr.wikipedia.org/wiki/Mouvement_des_Gilets_jaunes"
+  },
+  {
+   "d": "2019–2020",
+   "l": "Projet de réforme des retraites : grèves et manifestations de décembre 2019 à février 2020",
+   "u": "https://fr.wikipedia.org/wiki/Mouvement_social_contre_le_projet_de_r%C3%A9forme_des_retraites_en_France_de_2019-2020"
+  },
+  {
+   "d": "2023",
+   "l": "Réforme des retraites : 14 journées d’action du 19 janvier au 6 juin 2023 dans quelque 300 villes, puis manifestations quotidiennes après le recours au 49.3 (16 mars)",
+   "u": "https://fr.wikipedia.org/wiki/Mouvement_social_contre_la_r%C3%A9forme_des_retraites_en_France_de_2023"
+  },
+  {
+   "d": "2023",
+   "l": "Violences urbaines de juin–juillet 2023 : bus et tramways arrêtés le soir dans de nombreuses villes",
+   "u": "https://fr.wikipedia.org/wiki/%C3%89meutes_de_2023_en_France"
+  },
+  {
+   "d": "2025",
+   "l": "« Bloquons tout » le 10 septembre 2025, puis journées intersyndicales de septembre et d’octobre 2025",
+   "u": "https://fr.wikipedia.org/wiki/Mouvement_du_10_septembre_2025"
+  }
+ ],
+ "networks": {
+  "Lyon · TCL": {
+   "statut": "region",
+   "pop": 522000,
+   "lieux": [
+    {
+     "n": "Manufacture des Tabacs → cours Gambetta → Guillotière → place Bellecour",
+     "t": "parcours",
+     "doc": true,
+     "pts": [
+      [
+       45.74803,
+       4.86058
+      ],
+      [
+       45.75172,
+       4.85345
+      ],
+      [
+       45.75391,
+       4.84703
+      ],
+      [
+       45.75482,
+       4.84348
+      ],
+      [
+       45.75676,
+       4.83834
+      ],
+      [
+       45.75752,
+       4.832
+      ]
+     ]
+    },
+    {
+     "n": "Place Jean-Macé (départ du 6 avril 2023)",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       45.74631,
+       4.84199
+      ]
+     ]
+    },
+    {
+     "n": "Place Maréchal-Lyautey (arrivée du 6 avril 2023)",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       45.7693,
+       4.84191
+      ]
+     ]
+    }
+   ],
+   "transport": "Lors des cortèges, la presse lyonnaise signale des stations de métro fermées, des fréquences de tramway allégées, le tramway T1 coupé en deux à la Guillotière (2020) et des bus déviés.",
+   "refs": [
+    {
+     "d": "06/02/2020",
+     "l": "Lyon Capitale : manifestation du 6 février, lignes TCL perturbées",
+     "u": "https://www.lyoncapitale.fr/?p=198236"
+    },
+    {
+     "d": "31/01/2023",
+     "l": "Lyon Capitale : parcours de la manifestation du 31 janvier",
+     "u": "https://www.lyoncapitale.fr/?p=320608"
+    },
+    {
+     "d": "23/03/2023",
+     "l": "LyonMag : entre 22 000 et 55 000 manifestants contre la réforme des retraites",
+     "u": "https://www.lyonmag.com/article/129147/lyon-entre-22-000-et-55-000-manifestants-contre-la-reforme-des-retraites-plus-determines-que-jamais/100"
+    },
+    {
+     "d": "06/04/2023",
+     "l": "Lyon Capitale : nouveau parcours entre la place Jean-Macé et la place Maréchal-Lyautey",
+     "u": "https://www.lyoncapitale.fr/?p=331914"
+    }
+   ]
+  },
+  "Brest · Bibus": {
+   "statut": "sspref",
+   "pop": 140000,
+   "lieux": [
+    {
+     "n": "Place de la Liberté",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       48.39072,
+       -4.48582
+      ]
+     ]
+    }
+   ],
+   "transport": "La place de la Liberté est le principal pôle d’échanges du centre-ville (tramway A et lignes de bus).",
+   "refs": [
+    {
+     "d": "28/03/2023",
+     "l": "Breizh-info : départ du cortège brestois place de la Liberté à 10 h 30",
+     "u": "https://www.breizh-info.com/2023/03/27/217590/manifestations-contre-la-reforme-des-retraites-ou-descendre-dans-la-rue-en-bretagne-le-mardi-28-mars-2023/"
+    },
+    {
+     "d": "06/06/2023",
+     "l": "Breizh-info : rassemblement place de la Liberté à 10 h 30",
+     "u": "https://www.breizh-info.com/2023/06/05/221006/manifestations-du-6-juin-en-bretagne-contre-la-reforme-des-retraites-ou-se-rendre"
+    }
+   ]
+  },
+  "Caen · Twisto": {
+   "statut": "pref",
+   "pop": 108000,
+   "lieux": [
+    {
+     "n": "Place Saint-Pierre",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       49.18378,
+       -0.36121
+      ]
+     ]
+    }
+   ],
+   "transport": "Décembre 2019 : blocage du dépôt Twisto, départs retardés sur une quinzaine de lignes.",
+   "refs": [
+    {
+     "d": "12/2019",
+     "l": "Tendance Ouest : blocage du dépôt de bus Twisto",
+     "u": "https://www.tendanceouest.com/actualite-344459-caen-un-blocage-du-depot-de-bus-twisto"
+    },
+    {
+     "d": "12/2019",
+     "l": "Tendance Ouest : défilé massif contre la réforme des retraites",
+     "u": "https://www.tendanceouest.com/actualite-345131-photos-caen-defile-massif-contre-la-reforme-des-retraites"
+    }
+   ]
+  },
+  "Angers · Irigo": {
+   "statut": "pref",
+   "pop": 157000,
+   "lieux": [
+    {
+     "n": "Place Leclerc et palais de justice",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       47.47066,
+       -0.54305
+      ]
+     ]
+    },
+    {
+     "n": "Place du Ralliement",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       47.47118,
+       -0.55228
+      ]
+     ]
+    }
+   ],
+   "transport": "Les deux lieux sont sur le tronc commun du tramway et des principales lignes de bus du centre-ville.",
+   "refs": [
+    {
+     "d": "07/03/2023",
+     "l": "RCF : affluence record dans les cortèges de Maine-et-Loire (départ place Leclerc)",
+     "u": "https://www.rcf.fr/articles/actualite/reforme-des-retraites-une-affluence-record-dans-les-corteges-de-maineetloire"
+    },
+    {
+     "d": "06/06/2023",
+     "l": "Tract intersyndical de Maine-et-Loire : rassemblement au palais de justice",
+     "u": "https://sgen-cfdt.fr/contenu/uploads/sites/3/2023/05/2023_06_06-Tract-Intersyndical-tout-le-departement.pdf"
+    },
+    {
+     "d": "01/10/2024",
+     "l": "evous : manifestations du 1er octobre 2024 (Angers, place du Ralliement)",
+     "u": "https://www.evous.fr/agenda-france/Retraites-Manifestation-Rassemblement-Paris-1136418.html"
+    }
+   ]
+  },
+  "Bayonne · Txik Txak": {
+   "statut": "sspref",
+   "pop": 52000,
+   "lieux": [
+    {
+     "n": "Place Sainte-Ursule",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       43.49607,
+       -1.47206
+      ]
+     ]
+    }
+   ],
+   "transport": "1er juillet 2023 : transports publics suspendus à partir de 21 h par la préfecture (violences urbaines).",
+   "refs": [
+    {
+     "d": "11/02/2023",
+     "l": "Tract intersyndical des Pyrénées-Atlantiques : départ place Sainte-Ursule",
+     "u": "https://sections.se-unsa.org/64/IMG/pdf/trat_intersyndical_dep_samedi_11_fevrier_2023.pdf"
+    },
+    {
+     "d": "23/03/2023",
+     "l": "Préfecture des Pyrénées-Atlantiques : violences en marge de la manifestation de Bayonne",
+     "u": "https://www.pyrenees-atlantiques.gouv.fr/contenu/telechargement/47559/352727/file/230323_CP_Le%20pr%C3%A9fet%20condamne%20les%20violences%20exerc%C3%A9es%20%C3%A0%20l'encontre%20des%20forces%20de%20l'ordre%20VF.pdf"
+    },
+    {
+     "d": "06/04/2023",
+     "l": "FO 64 : appel à manifester le 6 avril 2023",
+     "u": "https://64.force-ouvriere.org/IMG/pdf/tract_6_avril_2023.pdf"
+    },
+    {
+     "d": "01/07/2023",
+     "l": "Préfecture des Pyrénées-Atlantiques : suspension des transports publics à 21 h",
+     "u": "https://www.pyrenees-atlantiques.gouv.fr/contenu/telechargement/48676/360341/file/230701_CP_Suspension%20Circulation%20transports%20publics_1er%20juillet%202023_21h_Pref64.pdf"
+    }
+   ]
+  },
+  "Narbonne · Citibus": {
+   "statut": "sspref",
+   "pop": 56000,
+   "lieux": [
+    {
+     "n": "Parvis du Théâtre",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       43.17977,
+       3.01475
+      ]
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "d": "31/01/2023",
+     "l": "Tract SNES Montpellier : rassemblement à Narbonne (médiathèque)",
+     "u": "https://montpellier.snes.edu/IMG/pdf/tract_31_janvier_2023_recto_def.pdf"
+    },
+    {
+     "d": "13/04/2023",
+     "l": "Le Journal toulousain : départ du cortège de Narbonne sur le parvis du Théâtre",
+     "u": "https://lejournaltoulousain.fr/castelnaudary/retraites-manifestation-castelnaudary-jeudi-13-avril-203369"
+    }
+   ]
+  },
+  "Toulon · Mistral": {
+   "statut": "pref",
+   "pop": 180000,
+   "lieux": [
+    {
+     "n": "Place de la Liberté",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       43.12578,
+       5.93054
+      ]
+     ]
+    },
+    {
+     "n": "Préfecture du Var",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       43.12947,
+       5.93446
+      ]
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "d": "03/2023",
+     "l": "Intersyndicale du Var : rendez-vous place de la Liberté à 10 h 30",
+     "u": "https://fsu83.fsu.fr/wp-content/uploads/sites/56/2023/03/Communique-de-lintersyndicale-83_070323-1.pdf"
+    },
+    {
+     "d": "02/10/2025",
+     "l": "RCF : la colère sociale s’exprime dans les rues de Toulon (préfecture)",
+     "u": "https://www.rcf.fr/articles/actualite/2-octobre-a-toulon-la-colere-sociale-sexprime-dans-les-rues"
+    }
+   ]
+  },
+  "Quimper · QUB": {
+   "statut": "pref",
+   "pop": 63000,
+   "lieux": [
+    {
+     "n": "Place de la Résistance",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       47.99385,
+       -4.10422
+      ]
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "d": "02/11/2013",
+     "l": "Breizh-info : manifestation des Bonnets rouges, départ place de la Résistance",
+     "u": "https://www.breizh-info.com/2013/10/28/2488/grande-manifestation-lemploi-en-bretagne-contre-les-taxes-samedi-2-novembre-quimper/"
+    },
+    {
+     "d": "11/2013",
+     "l": "Politis : Bonnets rouges, une mobilisation ambiguë",
+     "u": "https://www.politis.fr/articles/2013/11/bonnets-rouges-une-mobilisation-ambigue-24493"
+    }
+   ]
+  },
+  "Lorient Agglomération": {
+   "statut": "sspref",
+   "pop": 57000,
+   "lieux": [
+    {
+     "n": "Pont Saint-Christophe",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       47.76155,
+       -3.36403
+      ]
+     ]
+    },
+    {
+     "n": "Sous-préfecture (quai de Rohan)",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       47.74532,
+       -3.36251
+      ]
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "d": "23/03/2023",
+     "l": "FSU 56 : rendez-vous à Lorient, Pont-Saint-Christophe, 10 h",
+     "u": "https://fsu56.fsu.fr/wp-content/uploads/sites/71/2023/03/Appel-23-mars-IS-561.pdf"
+    },
+    {
+     "d": "23/03/2023",
+     "l": "Breizh-info : feu au commissariat et à la sous-préfecture de Lorient",
+     "u": "https://www.breizh-info.com/2023/03/23/217419/manifestations-contre-la-reforme-des-retraites-a-lorient-un-feu-au-commissariat-et-a-la-sous-prefecture/"
+    }
+   ]
+  },
+  "Laval · TUL": {
+   "statut": "pref",
+   "pop": 50000,
+   "lieux": [
+    {
+     "n": "Place Jean-Moulin",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       48.07046,
+       -0.76582
+      ]
+     ]
+    }
+   ],
+   "transport": "Arrêtés municipaux d’interdiction de stationner et de circuler sur le parcours des cortèges.",
+   "refs": [
+    {
+     "d": "10/11/2022",
+     "l": "Ville de Laval : arrêté pour la manifestation du 10 novembre 2022 (place Jean-Moulin)",
+     "u": "https://www.laval.fr/fileadmin/documents/Documents_Ville/R%C3%A9glementation/2022/ARRETE_MANIFESTATION_JEUDI_10_NOVEMBRE_2022.pdf"
+    },
+    {
+     "d": "11/02/2023",
+     "l": "Ville de Laval : interdiction de circuler pour la manifestation du 11 février 2023",
+     "u": "https://www.laval.fr/fileadmin/documents/Documents_Ville/R%C3%A9glementation/2023/DRP_2023-022_MANIFESTATION_CONTRE_LA_REFORME_DES_RETRAITES-SAMEDI_11_FEVRIER_2023-INTERDICTION_DE_CIRCULER.pdf"
+    },
+    {
+     "d": "28/03/2023",
+     "l": "Ville de Laval : arrêté pour la manifestation du 28 mars 2023",
+     "u": "https://www.laval.fr/fileadmin/documents/Documents_Ville/R%C3%A9glementation/2023/DRP-2023-038_ARRETE_MANIFESTATION_REFORME_DES_RETRAITES_MARDI_28_MARS_2023.pdf"
+    }
+   ]
+  },
+  "La Roche-sur-Yon · Impulsyon": {
+   "statut": "pref",
+   "pop": 55000,
+   "lieux": [
+    {
+     "n": "Place Napoléon",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       46.67088,
+       -1.4262
+      ]
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "d": "01/10/2024",
+     "l": "evous : manifestations du 1er octobre 2024 (La Roche-sur-Yon, place Napoléon)",
+     "u": "https://www.evous.fr/agenda-france/Retraites-Manifestation-Rassemblement-Paris-1136418.html"
+    }
+   ]
+  },
+  "Bourges · AggloBus": {
+   "statut": "pref",
+   "pop": 64000,
+   "lieux": [
+    {
+     "n": "Place Séraucourt",
+     "t": "point",
+     "doc": true,
+     "pts": [
+      [
+       47.07752,
+       2.39936
+      ]
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "d": "28/03/2023",
+     "l": "Tract intersyndical du Cher : rendez-vous place Séraucourt à 10 h",
+     "u": "https://www.orleans.snes.edu/IMG/pdf/tract28marsv18.pdf"
+    }
+   ]
+  },
+  "Laon · TUL": {
+   "statut": "pref",
+   "pop": 24000,
+   "lieux": [
+    {
+     "n": "Préfecture de l’Aisne (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       49.56253,
+       3.62274
+      ]
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "d": "01/2023",
+     "l": "Politis : à Laon, la mobilisation contre la réforme des retraites",
+     "u": "https://www.politis.fr/articles/2023/01/a-laon-macron-se-fout-des-ouvriers-qui-narretent-pas-de-faire-des-efforts"
+    }
+   ]
+  },
+  "Saintes · BUSS": {
+   "statut": "sspref",
+   "pop": 25000,
+   "lieux": [
+    {
+     "n": "Hôtel de ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       45.74403,
+       -0.63336
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Annemasse · TAC": {
+   "statut": "autre",
+   "pop": 37000,
+   "lieux": [
+    {
+     "n": "Hôtel de ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       46.19323,
+       6.23352
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Thonon-les-Bains": {
+   "statut": "sspref",
+   "pop": 36000,
+   "lieux": [
+    {
+     "n": "Hôtel de ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       46.37306,
+       6.47801
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Vienne · L’va": {
+   "statut": "sspref",
+   "pop": 30000,
+   "lieux": [
+    {
+     "n": "Centre-ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       45.5255,
+       4.874
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Brive · Libéo": {
+   "statut": "sspref",
+   "pop": 46000,
+   "lieux": [
+    {
+     "n": "Centre-ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       45.1585,
+       1.53324
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Quimperlé · TBK": {
+   "statut": "autre",
+   "pop": 12000,
+   "lieux": [
+    {
+     "n": "Centre-ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       47.86929,
+       -3.55056
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Creil · AXO": {
+   "statut": "autre",
+   "pop": 36000,
+   "lieux": [
+    {
+     "n": "Hôtel de ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       49.26063,
+       2.47272
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Épernay · Mouvéo": {
+   "statut": "sspref",
+   "pop": 22000,
+   "lieux": [
+    {
+     "n": "Centre-ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       49.04256,
+       3.95287
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Charleville-Mézières · TAC": {
+   "statut": "pref",
+   "pop": 46000,
+   "lieux": [
+    {
+     "n": "Place Ducale (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       49.77353,
+       4.7209
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Boulogne-sur-Mer · Marinéo": {
+   "statut": "sspref",
+   "pop": 40000,
+   "lieux": [
+    {
+     "n": "Hôtel de ville, place Godefroy-de-Bouillon (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       50.72489,
+       1.61335
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Aix-les-Bains · Ondéa": {
+   "statut": "autre",
+   "pop": 31000,
+   "lieux": [
+    {
+     "n": "Hôtel de ville (présumé)",
+     "t": "point",
+     "doc": false,
+     "pts": [
+      [
+       45.68864,
+       5.91471
+      ]
+     ]
+    }
+   ],
+   "refs": []
+  },
+  "Orlyval": {
+   "statut": "autre",
+   "pop": 25000,
+   "lieux": [],
+   "refs": []
+  },
+  "Ligne 15 Sud (Grand Paris)": {
+   "statut": "autre",
+   "pop": 1000000,
+   "lieux": [],
+   "refs": []
+  },
+  "Gare routière de Rennes": {
+   "statut": "region",
+   "pop": 225000,
+   "lieux": [],
+   "refs": []
+  },
+  "Crépy-en-Valois · RIO 4": {
+   "statut": "autre",
+   "pop": 15000,
+   "lieux": [],
+   "refs": []
+  },
+  "Choisy-au-Bac · Cars Charlot": {
+   "statut": "autre",
+   "pop": 3500,
+   "lieux": [],
+   "refs": []
+  },
+  "Cambrai · Dupas Lebeda": {
+   "statut": "sspref",
+   "pop": 31000,
+   "lieux": [],
+   "refs": []
+  },
+  "Téléphérique du Salève": {
+   "statut": "autre",
+   "pop": 2000,
+   "lieux": [],
+   "refs": []
+  },
+  "Saint-Pierre-en-Faucigny · Alpbus": {
+   "statut": "autre",
+   "pop": 7000,
+   "lieux": [],
+   "refs": []
+  },
+  "STI Centre": {
+   "statut": "pref",
+   "pop": 43000,
+   "lieux": [],
+   "refs": []
+  },
+  "Reims · Champagne Mobilités": {
+   "statut": "sspref",
+   "pop": 180000,
+   "lieux": [],
+   "refs": []
+  },
+  "Châlons-en-Champagne · STDM": {
+   "statut": "pref",
+   "pop": 44000,
+   "lieux": [],
+   "refs": []
+  },
+  "Valenciennes · Finand": {
+   "statut": "sspref",
+   "pop": 43000,
+   "lieux": [],
+   "refs": []
+  },
+  "Orléans · Cars Dunois": {
+   "statut": "region",
+   "pop": 117000,
+   "lieux": [],
+   "refs": []
+  }
+ }
+}

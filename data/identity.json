@@ -1,0 +1,816 @@
+{
+ "_doc": "Fiche identité des filiales actives. VALEURS FICTIVES, tirées au hasard autour du budget estimé (data/finance.json) pour la démonstration : à remplacer par les données réelles. Clé : nom du réseau affiché dans la carte. ca : chiffre d'affaires (M€/an) ; ms : masse salariale (M€/an) ; va : valeur des biens assurés (M€) ; debut, fin : années de début et de fin du contrat ; depots, materiel : proprietaire ou locataire.",
+ "fictif": true,
+ "networks": {
+  "Charleston, SC": {
+   "ca": 27.8,
+   "ms": 15.9,
+   "va": 50,
+   "debut": 2024,
+   "fin": 2027,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Comté de Lake": {
+   "ca": 8.6,
+   "ms": 5.0,
+   "va": 17,
+   "debut": 2026,
+   "fin": 2033,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Comté de Hernando": {
+   "ca": 3.0,
+   "ms": 1.5,
+   "va": 5,
+   "debut": 2025,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Ocala": {
+   "ca": 3.0,
+   "ms": 1.6,
+   "va": 5,
+   "debut": 2024,
+   "fin": 2029,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Columbia": {
+   "ca": 20.5,
+   "ms": 10.5,
+   "va": 30,
+   "debut": 2024,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Comté de Buncombe": {
+   "ca": 6.0,
+   "ms": 3.5,
+   "va": 4,
+   "debut": 2024,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Asheville": {
+   "ca": 10.3,
+   "ms": 5.9,
+   "va": 19,
+   "debut": 2024,
+   "fin": 2031,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Winston-Salem": {
+   "ca": 23.8,
+   "ms": 13.2,
+   "va": 36,
+   "debut": 2024,
+   "fin": 2031,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Greensboro": {
+   "ca": 24.4,
+   "ms": 12.3,
+   "va": 33,
+   "debut": 2022,
+   "fin": 2027,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Comté de Wake": {
+   "ca": 13.2,
+   "ms": 7.9,
+   "va": 12,
+   "debut": 2025,
+   "fin": 2030,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Raleigh": {
+   "ca": 31.8,
+   "ms": 19.0,
+   "va": 63,
+   "debut": 2026,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Durham": {
+   "ca": 12.0,
+   "ms": 7.1,
+   "va": 22,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Comté de Prince George": {
+   "ca": 20.1,
+   "ms": 10.5,
+   "va": 46,
+   "debut": 2026,
+   "fin": 2033,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Connecticut": {
+   "ca": 154.7,
+   "ms": 83.0,
+   "va": 226,
+   "debut": 2026,
+   "fin": 2033,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Oxford": {
+   "ca": 6.3,
+   "ms": 3.4,
+   "va": 11,
+   "debut": 2025,
+   "fin": 2028,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Bowling Green": {
+   "ca": 3.9,
+   "ms": 2.2,
+   "va": 8,
+   "debut": 2026,
+   "fin": 2033,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Lexington": {
+   "ca": 8.2,
+   "ms": 5.1,
+   "va": 7,
+   "debut": 2025,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Waco": {
+   "ca": 10.7,
+   "ms": 6.0,
+   "va": 20,
+   "debut": 2026,
+   "fin": 2029,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Arlington": {
+   "ca": 2.3,
+   "ms": 1.4,
+   "va": 5,
+   "debut": 2023,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Midland-Odessa": {
+   "ca": 6.8,
+   "ms": 4.3,
+   "va": 13,
+   "debut": 2026,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Lubbock": {
+   "ca": 22.2,
+   "ms": 13.8,
+   "va": 33,
+   "debut": 2025,
+   "fin": 2028,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Edmond": {
+   "ca": 3.4,
+   "ms": 2.1,
+   "va": 5,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Parc national des Montagnes Rocheuses": {
+   "ca": 4.4,
+   "ms": 2.2,
+   "va": 6,
+   "debut": 2024,
+   "fin": 2027,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Tucson (bus)": {
+   "ca": 103.4,
+   "ms": 65.4,
+   "va": 108,
+   "debut": 2022,
+   "fin": 2029,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Tucson (tramway)": {
+   "ca": 15.9,
+   "ms": 9.1,
+   "va": 111,
+   "debut": 2023,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Yuma": {
+   "ca": 5.6,
+   "ms": 3.2,
+   "va": 7,
+   "debut": 2026,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Zion National Park": {
+   "ca": 10.8,
+   "ms": 5.5,
+   "va": 16,
+   "debut": 2025,
+   "fin": 2028,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Visalia": {
+   "ca": 19.3,
+   "ms": 11.5,
+   "va": 22,
+   "debut": 2026,
+   "fin": 2031,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Centre régional des trois comtés": {
+   "ca": 1.2,
+   "ms": 0.6,
+   "va": 2,
+   "debut": 2026,
+   "fin": 2033,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Comté de Ventura": {
+   "ca": 6.9,
+   "ms": 3.7,
+   "va": 12,
+   "debut": 2022,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Santa Ynez": {
+   "ca": 1.0,
+   "ms": 0.5,
+   "va": 2,
+   "debut": 2022,
+   "fin": 2027,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Lompoc": {
+   "ca": 2.8,
+   "ms": 1.7,
+   "va": 4,
+   "debut": 2024,
+   "fin": 2031,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Santa Maria": {
+   "ca": 6.3,
+   "ms": 4.0,
+   "va": 9,
+   "debut": 2024,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Daytona Beach": {
+   "ca": 28.0,
+   "ms": 14.4,
+   "va": 51,
+   "debut": 2026,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Copenhague": {
+   "ca": 190.6,
+   "ms": 98.0,
+   "va": 2090,
+   "debut": 2014,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Suburban Rail Loop (Melbourne)": {
+   "ca": 101.0,
+   "ms": 61.8,
+   "va": 1483,
+   "debut": 2024,
+   "fin": 2032,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Metro Western Sydney Airport": {
+   "ca": 87.9,
+   "ms": 47.8,
+   "va": 1026,
+   "debut": 2019,
+   "fin": 2027,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Brest · Bibus": {
+   "ca": 40.9,
+   "ms": 22.8,
+   "va": 210,
+   "debut": 2022,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Ligne 15 Sud (Grand Paris)": {
+   "ca": 120.7,
+   "ms": 70.1,
+   "va": 1904,
+   "debut": 2022,
+   "fin": 2029,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Caen · Twisto": {
+   "ca": 52.3,
+   "ms": 30.7,
+   "va": 496,
+   "debut": 2024,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Orlyval": {
+   "ca": 28.5,
+   "ms": 17.8,
+   "va": 370,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Angers · Irigo": {
+   "ca": 48.3,
+   "ms": 29.0,
+   "va": 519,
+   "debut": 2025,
+   "fin": 2032,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Bayonne · Txik Txak": {
+   "ca": 4.8,
+   "ms": 3.0,
+   "va": 6,
+   "debut": 2024,
+   "fin": 2032,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Gare routière de Rennes": {
+   "ca": 13.3,
+   "ms": 7.0,
+   "va": 14,
+   "debut": 2022,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Crépy-en-Valois · RIO 4": {
+   "ca": 3.6,
+   "ms": 2.0,
+   "va": 7,
+   "debut": 2020,
+   "fin": 2027,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Choisy-au-Bac · Cars Charlot": {
+   "ca": 3.7,
+   "ms": 2.0,
+   "va": 7,
+   "debut": 2026,
+   "fin": 2033,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Cambrai · Dupas Lebeda": {
+   "ca": 14.1,
+   "ms": 8.9,
+   "va": 25,
+   "debut": 2023,
+   "fin": 2031,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Saintes · BUSS": {
+   "ca": 4.8,
+   "ms": 2.8,
+   "va": 8,
+   "debut": 2021,
+   "fin": 2028,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Téléphérique du Salève": {
+   "ca": 1.6,
+   "ms": 0.9,
+   "va": 6,
+   "debut": 2022,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Annemasse · TAC": {
+   "ca": 9.0,
+   "ms": 5.3,
+   "va": 11,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Narbonne · Citibus": {
+   "ca": 9.1,
+   "ms": 4.7,
+   "va": 17,
+   "debut": 2024,
+   "fin": 2032,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Toulon · Mistral": {
+   "ca": 71.2,
+   "ms": 39.0,
+   "va": 88,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Genève · HelvéCie": {
+   "ca": 15.2,
+   "ms": 9.3,
+   "va": 26,
+   "debut": 2019,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Thonon-les-Bains": {
+   "ca": 7.9,
+   "ms": 5.0,
+   "va": 14,
+   "debut": 2019,
+   "fin": 2027,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Vienne · L’va": {
+   "ca": 7.4,
+   "ms": 4.5,
+   "va": 10,
+   "debut": 2021,
+   "fin": 2027,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Laon · TUL": {
+   "ca": 5.5,
+   "ms": 3.0,
+   "va": 6,
+   "debut": 2025,
+   "fin": 2033,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Brive · Libéo": {
+   "ca": 9.0,
+   "ms": 5.3,
+   "va": 18,
+   "debut": 2021,
+   "fin": 2027,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Saint-Pierre-en-Faucigny · Alpbus": {
+   "ca": 14.4,
+   "ms": 7.8,
+   "va": 27,
+   "debut": 2021,
+   "fin": 2028,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "STI Centre": {
+   "ca": 27.0,
+   "ms": 14.0,
+   "va": 43,
+   "debut": 2025,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Quimperlé · TBK": {
+   "ca": 3.7,
+   "ms": 2.3,
+   "va": 7,
+   "debut": 2025,
+   "fin": 2032,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Quimper · QUB": {
+   "ca": 16.3,
+   "ms": 8.5,
+   "va": 32,
+   "debut": 2023,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Reims · Champagne Mobilités": {
+   "ca": 6.1,
+   "ms": 3.6,
+   "va": 8,
+   "debut": 2023,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Châlons-en-Champagne · STDM": {
+   "ca": 14.3,
+   "ms": 7.9,
+   "va": 24,
+   "debut": 2023,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Valenciennes · Finand": {
+   "ca": 5.9,
+   "ms": 3.2,
+   "va": 9,
+   "debut": 2024,
+   "fin": 2032,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Creil · AXO": {
+   "ca": 10.4,
+   "ms": 5.9,
+   "va": 17,
+   "debut": 2021,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Épernay · Mouvéo": {
+   "ca": 3.6,
+   "ms": 2.3,
+   "va": 7,
+   "debut": 2025,
+   "fin": 2033,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Charleville-Mézières · TAC": {
+   "ca": 11.3,
+   "ms": 7.0,
+   "va": 23,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Boulogne-sur-Mer · Marinéo": {
+   "ca": 12.4,
+   "ms": 7.0,
+   "va": 22,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Orléans · Cars Dunois": {
+   "ca": 18.2,
+   "ms": 11.2,
+   "va": 30,
+   "debut": 2024,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Aix-les-Bains · Ondéa": {
+   "ca": 6.9,
+   "ms": 4.0,
+   "va": 8,
+   "debut": 2024,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Laval · TUL": {
+   "ca": 9.2,
+   "ms": 5.5,
+   "va": 19,
+   "debut": 2020,
+   "fin": 2027,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "La Roche-sur-Yon · Impulsyon": {
+   "ca": 12.3,
+   "ms": 7.6,
+   "va": 23,
+   "debut": 2023,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Bourges · AggloBus": {
+   "ca": 15.6,
+   "ms": 9.4,
+   "va": 16,
+   "debut": 2021,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Lorient Agglomération": {
+   "ca": 24.0,
+   "ms": 14.6,
+   "va": 39,
+   "debut": 2024,
+   "fin": 2032,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Lyon · TCL": {
+   "ca": 299.9,
+   "ms": 177.7,
+   "va": 3592,
+   "debut": 2020,
+   "fin": 2027,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Hong Kong": {
+   "ca": 54.2,
+   "ms": 31.8,
+   "va": 387,
+   "debut": 2025,
+   "fin": 2035,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Riyad": {
+   "ca": 171.9,
+   "ms": 109.3,
+   "va": 3101,
+   "debut": 2026,
+   "fin": 2036,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "AlUla": {
+   "ca": 3.8,
+   "ms": 2.1,
+   "va": 4,
+   "debut": 2018,
+   "fin": 2028,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Gautrain (Johannesbourg)": {
+   "ca": 25.7,
+   "ms": 14.8,
+   "va": 189,
+   "debut": 2024,
+   "fin": 2034,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Singapour": {
+   "ca": 76.9,
+   "ms": 45.0,
+   "va": 881,
+   "debut": 2019,
+   "fin": 2031,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  },
+  "Le Caire": {
+   "ca": 75.7,
+   "ms": 46.4,
+   "va": 943,
+   "debut": 2015,
+   "fin": 2030,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Casablanca": {
+   "ca": 63.3,
+   "ms": 34.3,
+   "va": 492,
+   "debut": 2025,
+   "fin": 2040,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Florence": {
+   "ca": 35.5,
+   "ms": 21.1,
+   "va": 310,
+   "debut": 2022,
+   "fin": 2034,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "LFI (Arezzo)": {
+   "ca": 67.1,
+   "ms": 39.1,
+   "va": 389,
+   "debut": 2020,
+   "fin": 2032,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Latium": {
+   "ca": 8.6,
+   "ms": 4.5,
+   "va": 11,
+   "debut": 2022,
+   "fin": 2037,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Autolinee Toscane": {
+   "ca": 398.2,
+   "ms": 225.0,
+   "va": 571,
+   "debut": 2025,
+   "fin": 2035,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "Doha": {
+   "ca": 284.6,
+   "ms": 170.8,
+   "va": 2529,
+   "debut": 2020,
+   "fin": 2032,
+   "depots": "proprietaire",
+   "materiel": "proprietaire"
+  },
+  "Manille": {
+   "ca": 26.1,
+   "ms": 15.0,
+   "va": 259,
+   "debut": 2019,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "locataire"
+  },
+  "TramCité (Québec)": {
+   "ca": 41.4,
+   "ms": 21.1,
+   "va": 343,
+   "debut": 2023,
+   "fin": 2031,
+   "depots": "proprietaire",
+   "materiel": "locataire"
+  },
+  "Belgrade": {
+   "ca": 100.3,
+   "ms": 53.9,
+   "va": 1448,
+   "debut": 2017,
+   "fin": 2029,
+   "depots": "locataire",
+   "materiel": "proprietaire"
+  }
+ }
+}

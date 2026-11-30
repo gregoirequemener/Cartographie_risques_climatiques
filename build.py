@@ -1,7 +1,7 @@
-"""Assemble la carte « Risques climatiques des réseaux RATP Dev » en une seule page HTML autonome.
+"""Assemble la carte « Analyse aléas des réseaux RATP Dev » en une seule page HTML autonome.
 
-Toutes les données (réseaux, budgets et fréquentation estimés, climat, inondation, relief, fond de carte précis,
-plans de réseau), les bibliothèques JavaScript (Leaflet, Leaflet.markercluster, topojson-client) et les polices de
+Toutes les données (réseaux, budgets et fréquentation estimés, climat, inondation, feux de forêt, séisme, mouvements
+sociaux, fiches identité, relief, fond de carte précis, plans de réseau), les bibliothèques JavaScript (Leaflet, Leaflet.markercluster, topojson-client) et les polices de
 la charte graphique RATP Dev (Montserrat ; Carlito, substitut de Calibri) sont copiées dans src/vendor/ et intégrées
 au gabarit src/template.html : la page fonctionne entièrement hors ligne.
 
@@ -173,6 +173,20 @@ def logo() -> str:
     return f'<span class="logo-box"><img class="logo" src="data:{LOGO_TYPES[files[0].suffix.lower()]};base64,{data}" alt="RATP Dev"></span>'
 
 
+def by_name(name: str) -> str:
+    """Fichier tenu à la main dont la clé « networks » désigne les réseaux par leur nom affiché (networks.json : nom,
+    sinon ville) : toute clé inconnue arrête la construction, plutôt qu'un réseau qui disparaîtrait de la carte."""
+    labels = {n.get("nom") or n["ci"].split(" – ")[0] for n in json.loads(read(DATA / "networks.json"))}
+    data = json.loads(read(DATA / f"{name}.json"))
+    unknown = sorted(set(data["networks"]) - labels)
+    if unknown:
+        raise SystemExit(f"data/{name}.json : réseau(x) inconnu(s) : {', '.join(unknown)}")
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    if "</script" in text.lower():
+        raise SystemExit(f"data/{name}.json contient « </script » : intégration impossible")
+    return text
+
+
 def build(label: str, title: str) -> str:
     tpl = read(SRC / "template.html")
     if re.search(r"^(<<<<<<<|>>>>>>>) ", tpl, re.M):
@@ -198,6 +212,11 @@ def build(label: str, title: str) -> str:
         ("/*__FINANCE__*/", json.dumps(json.loads(read(DATA / "finance.json"))["networks"], ensure_ascii=False, separators=(",", ":"))),
         ("/*__RIDERSHIP__*/", json.dumps(json.loads(read(DATA / "ridership.json"))["networks"], ensure_ascii=False, separators=(",", ":"))),
         ("/*__LINKS__*/", json.dumps(json.loads(read(DATA / "links.json"))["networks"], ensure_ascii=False, separators=(",", ":"))),
+        ("/*__IDENTITY__*/", by_name("identity")),
+        ("/*__AOCAL__*/", by_name("ao_calendar")),
+        ("/*__WILDFIRE__*/", by_name("wildfire")),
+        ("/*__SEISMIC__*/", by_name("seismic")),
+        ("/*__SOCIAL__*/", by_name("social")),
         ("/*__CLIMATE__*/", compact(DATA / "climate_raw.json")),
         ("/*__GEO__*/", geo),
         ("/*__FLOOD__*/", compact(DATA / "flood.json")),

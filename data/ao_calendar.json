@@ -1,0 +1,36 @@
+{
+ "_doc": "Calendrier de gestion de projet des prospects (appels d'offres en cours), tenu à la main. DATES FICTIVES, calées sur l'étape publique de chaque appel d'offres (data/prospects.json), à remplacer par le calendrier réel. Clé : nom du réseau affiché dans la carte. jalons : k (prequal = fin de la préqualification, bronze, silver, gold = revues internes de l'offre, remise = offre rendue au client, decision = attribution attendue), d (date AAAA-MM-JJ). La phase en cours se déduit de la date du jour : c'est celle du premier jalon à venir.",
+ "fictif": true,
+ "networks": {
+  "Trains de Boston (MBTA)": {
+   "jalons": [
+    {"k": "prequal", "d": "2026-01-06"},
+    {"k": "bronze", "d": "2026-03-12"},
+    {"k": "silver", "d": "2026-05-28"},
+    {"k": "gold", "d": "2026-08-27"},
+    {"k": "remise", "d": "2026-09-25"},
+    {"k": "decision", "d": "2026-12-18"}
+   ]
+  },
+  "Trains de Melbourne (MR5)": {
+   "jalons": [
+    {"k": "prequal", "d": "2026-02-27"},
+    {"k": "bronze", "d": "2026-06-18"},
+    {"k": "silver", "d": "2026-10-22"},
+    {"k": "gold", "d": "2027-02-11"},
+    {"k": "remise", "d": "2027-03-19"},
+    {"k": "decision", "d": "2027-09-30"}
+   ]
+  },
+  "MetroLink (Dublin)": {
+   "jalons": [
+    {"k": "prequal", "d": "2027-01-29"},
+    {"k": "bronze", "d": "2027-05-20"},
+    {"k": "silver", "d": "2027-10-14"},
+    {"k": "gold", "d": "2028-02-17"},
+    {"k": "remise", "d": "2028-03-30"},
+    {"k": "decision", "d": "2028-09-29"}
+   ]
+  }
+ }
+}

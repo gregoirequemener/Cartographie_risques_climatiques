@@ -5,7 +5,9 @@ fond de carte précis décodé, coûts financiers et voyageurs perturbés calcul
 bascule du panneau Portefeuille, version « Alpha V0.aa.mois.jour.n » affichée, polices de la charte chargées,
 aucune requête réseau (page autonome), bascule chaleur / inondation (classes du jaune au rouge, puis en bleus),
 plans de réseau masqués par défaut puis tronçons exposés affichés sur Lyon une fois le bouton activé,
-regroupements conservés au zoom manuel, tous les points et noms après un clic sur une zone, prospects analysés et séparés du portefeuille, liens utiles.
+regroupements conservés au zoom manuel, tous les points et noms après un clic sur une zone, prospects analysés et séparés du portefeuille, liens utiles,
+fiche identité de chaque filiale, calendrier de projet de chaque prospect, aléas feux de forêt (États-Unis), séisme (Autolinee Toscane) et mouvements sociaux (France,
+tronçons mis en évidence sur Lyon).
 
 Prérequis : pip install -r requirements-dev.txt && playwright install chromium
 Usage     : python scripts/check_page.py [--page docs/<version>.html] [--chrome /chemin/vers/chrome]
@@ -95,6 +97,39 @@ async def run(page_path: Path, chrome: str | None, shot: Path | None) -> int:
             failures.append(f"{bad_ff} réseau(x) sans coût ou voyageurs perturbés calculables (inondation)")
         await page.click('#hazards button[data-h="heat"]')
         await page.wait_for_timeout(1000)
+        # Fiche identité (valeurs fictives) pour chaque filiale active
+        no_id = await page.evaluate("NETWORKS.map((_, i) => i).filter(i => !isP(i) && !ID_BY[i]).map(i => LABELS[i])")
+        if no_id:
+            failures.append(f"fiche identité absente pour : {no_id}")
+        # Calendrier de gestion de projet (dates fictives) dans la fiche de chaque prospect
+        no_cal = await page.evaluate("""() => NETWORKS.map((_, i) => i).filter(isP).filter(i => { openDrawer(i);
+            return !(aoStatus(i) && document.querySelectorAll('#d-body .tl li').length === AO_BY[i].jalons.length); }).map(i => LABELS[i])""")
+        await page.evaluate("closeDrawer()")
+        if no_cal:
+            failures.append(f"calendrier du projet absent ou incomplet pour : {no_cal}")
+        # Aléas évalués sur une partie des réseaux : feux de forêt (États-Unis), séisme (Autolinee Toscane), mouvements sociaux (France)
+        for hz, pays in (("wildfire", "États-Unis"), ("seismic", "Italie"), ("social", "France")):
+            await page.click(f'#hazards button[data-h="{hz}"]')
+            await page.wait_for_timeout(1200)
+            res = await page.evaluate("""() => { const s = NETWORKS.map((_, i) => i).filter(i => inScope(i)); openDrawer(s[0]);
+                return { n: s.length, vis: visible().length, pays: [...new Set(s.map(i => NETWORKS[i].pays))],
+                  bad: s.filter(i => !['score', 'fin', 'pax'].every(k => Number.isFinite(M.ssp585[2036][i][k]))).length,
+                  fiche: document.getElementById('d-body').textContent.includes('Fiche identité') }; }""")
+            if not res["n"] or res["vis"] != res["n"] or res["bad"] or res["pays"] != [pays] or not res["fiche"]:
+                failures.append(f"aléa {hz} : {res} (attendu : réseaux de {pays} seulement, tous calculés, fiche identité affichée)")
+        if await page.evaluate("NETWORKS.filter((_, i) => SEIS_BY[i]).length") != 1 or not await page.evaluate("!!seisLayer"):
+            failures.append("séisme : attendu sur le seul réseau Autolinee Toscane, avec le calque des zones")
+        await page.click('#hazards button[data-h="social"]')
+        await page.wait_for_timeout(800)
+        await page.evaluate("() => { closeDrawer(); map.setView([45.756, 4.842], 14, { animate: false }); }")  # Lyon
+        await page.wait_for_timeout(1500)
+        n_soc = await page.evaluate("linesRisk.getLayers().length")
+        if not await page.evaluate("LN.on") or n_soc == 0:
+            failures.append(f"mouvements sociaux : plans de réseau affichés={await page.evaluate('LN.on')}, {n_soc} tronçon(s) mis en évidence à Lyon")
+        await page.click('#hazards button[data-h="heat"]')
+        await page.wait_for_timeout(1000)
+        if await page.evaluate("LN.on"):
+            failures.append("retour à la chaleur : les plans de réseau devraient retrouver leur état (masqués)")
         # Zoom manuel sur la France : les réseaux restent regroupés, sans noms placés
         count = "() => ({ clusters: document.querySelectorAll('.cluster').length, names: document.querySelectorAll('.pt-label.on').length })"
         await page.evaluate("() => map.setView([46.5, 2.5], 6, { animate: false })")

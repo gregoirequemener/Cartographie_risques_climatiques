@@ -1,12 +1,16 @@
 ### Tests branch
 
-# Risques climatiques des réseaux RATP Dev
+# Analyse aléas des réseaux RATP Dev
 
-Carte interactive des risques climatiques physiques (chaleur, inondation) des 90 réseaux exploités par RATP Dev et des réseaux visés par un appel d'offres en cours (« prospects »), horizon 2026–2036, sous trois scénarios climatiques (SSP1-2.6, SSP2-4.5, SSP5-8.5). Pour les réseaux français dont les tracés sont publiés en open data, la carte affiche aussi le plan des lignes et les tronçons exposés à chaque aléa.
+Carte interactive des aléas qui pèsent sur les 90 réseaux exploités par RATP Dev et sur les réseaux visés par un appel d'offres en cours (« prospects ») :
+- **aléas climatiques**, horizon 2026–2036, sous trois scénarios (SSP1-2.6, SSP2-4.5, SSP5-8.5) : chaleur et inondation pour tous les réseaux, feux de forêt pour les réseaux des États-Unis ;
+- **aléas indépendants du climat** : séisme (pour l'instant le seul réseau Autolinee Toscane) et mouvements sociaux (réseaux français : manifestations qui perturbent les lignes de centre-ville).
+
+Pour les réseaux français dont les tracés sont publiés en open data, la carte affiche aussi le plan des lignes et les tronçons exposés à chaque aléa, dont les tronçons historiquement perturbés par les manifestations. Chaque fiche réseau s'ouvre sur une fiche identité (client, modes, chiffre d'affaires, masse salariale, biens assurés, contrat, propriété des actifs ; **valeurs financières et contractuelles fictives** pour l'instant).
 
 La page produite est un fichier HTML unique et autonome : les données, les bibliothèques JavaScript (Leaflet, Leaflet.markercluster, topojson-client) et les polices y sont intégrées, elle fonctionne donc entièrement hors ligne.
 
-**Version 11** : prospects en appel d'offres, avec la même analyse que les filiales ; vue détaillée (tous les points et les noms) après un clic sur une zone ; plans de réseau affichés à la demande ; liens utiles dans chaque fiche (plans climat et d'adaptation, PPRI, cartes d'aléas).
+**Version 12** : l'outil devient « Analyse aléas » ; aléas feux de forêt (États-Unis), séisme (Autolinee Toscane) et mouvements sociaux (France, avec lieux de manifestation, tronçons perturbés et références historiques) ; fiche identité de chaque filiale ; calendrier de projet (préqualification, Bronze, Silver, Gold, offre rendue) dans la fiche de chaque prospect.
 
 ## Vue 3D des dépôts de Toulon (réseau Mistral)
 
@@ -28,7 +32,7 @@ Double-cliquer sur `lancer.command` : il construit la page puis l'ouvre. Ou, dan
 
 ```bash
 python build.py                 # écrit docs/<version>.html (Python 3.9+, aucune dépendance)
-open "docs/Alpha V0.26.11.9.7.html"   # le fichier porte le nom de la version affichée dans la page
+open "docs/Alpha V0.26.11.30.2.html"   # le fichier porte le nom de la version affichée dans la page
 ```
 
 ## Version
@@ -49,7 +53,7 @@ python scripts/check_page.py --chrome "/Applications/Google Chrome.app/Contents/
 # ou, sans Chrome installé : playwright install chromium && python scripts/check_page.py
 ```
 
-Le test vérifie l'absence d'erreur JavaScript et de requête réseau, les 90 filiales actives et les prospects, la cohérence des données et des liens utiles, les plans de réseau masqués par défaut, les regroupements au zoom manuel, la vue détaillée après un clic sur une zone, les 25 plans de réseau, le fond de carte précis, les coûts et voyageurs perturbés de chaque réseau, la bascule du panneau, le format de la version, les polices de la charte, le changement de couleurs entre chaleur et inondation et les tronçons exposés affichés sur Lyon.
+Le test vérifie l'absence d'erreur JavaScript et de requête réseau, les 90 filiales actives et les prospects, la cohérence des données et des liens utiles, les plans de réseau masqués par défaut, les regroupements au zoom manuel, la vue détaillée après un clic sur une zone, les 25 plans de réseau, le fond de carte précis, les coûts et voyageurs perturbés de chaque réseau, la bascule du panneau, le format de la version, les polices de la charte, le changement de couleurs entre chaleur et inondation, les tronçons exposés affichés sur Lyon, la fiche identité de chaque filiale et les trois aléas limités à une partie des réseaux (périmètre, calculs, fiches, tronçons perturbés par les manifestations à Lyon).
 
 ## Charte graphique
 
@@ -81,6 +85,14 @@ data/
   climate_raw.json        indicateurs climatiques par réseau (CCKP, CMIP6 0,25°)
   temp_grids.json         grilles mondiales de température (moyenne annuelle, jour le plus chaud), 0,5°, en PNG
   flood.json              inondation (Aqueduct, crue centennale, ~1 km), relief fin autour des réseaux, altitude des points
+  wildfire.json           feux de forêt des réseaux des États-Unis (FEMA National Risk Index, au comté du réseau)
+  seismic.json            séisme : zone sismique des communes desservies et séismes historiques (Autolinee Toscane)
+  social.json             mouvements sociaux des réseaux français, tenu à la main : statut et population de la ville, lieux de
+                          manifestation géocodés, perturbations relevées, références historiques locales et nationales
+  ao_calendar.json        calendrier de gestion de projet des prospects : préqualification, revues Bronze, Silver et Gold,
+                          offre rendue, décision du client — DATES FICTIVES, à remplacer par le calendrier réel
+  identity.json           fiche identité des filiales : chiffre d'affaires, masse salariale, biens assurés, contrat, propriété
+                          des dépôts et du matériel roulant — VALEURS FICTIVES, à remplacer par les données réelles
   water.json              fleuves, rivières et lacs Natural Earth (TopoJSON), source de basemap.json.gz
   basemap.json.gz         fond de carte : terres, cours d'eau et lacs, précisés autour des réseaux (généré par scripts/prepare_basemap.py)
   lines.json.gz           tracés de 25 réseaux français + exposition inondation par sommet
@@ -118,6 +130,11 @@ La méthode complète est détaillée dans la page, rubrique « Méthode et sour
   - *Chaleur* : on prend la température du jour le plus chaud, corrigée de l'altitude du tracé (−0,65 °C par 100 m). Elle se lit de deux façons :
     - par seuils de température (32, 35, 38, 41 °C) ;
     - par écart à la médiane du réseau, pour repérer ses points chauds.
+  - *Mouvements sociaux* : segment à moins de 120 m d'un parcours de cortège documenté, de 300 m d'un lieu de rassemblement documenté ou de 350 m d'un centre-ville présumé.
+- **Feux de forêt (États-Unis)** : FEMA National Risk Index au comté du réseau (probabilité annuelle de feu, taux de perte des bâtiments et son rang national). La probabilité augmente de 40 % par °C de réchauffement du jour le plus chaud (hypothèse forfaitaire). Score : 60 % probabilité, 40 % rang national du taux de perte. Hypothèses : constante `WF_HYP` de `src/template.html`.
+- **Séisme (Autolinee Toscane)** : zone sismique de chacune des 273 communes de Toscane (classification régionale DGRT 421/2014), pondérée par la surface ; score selon l'accélération moyenne du sol (période de retour 475 ans) ; coût annuel attendu = 2,5 × pertes du séisme de référence ÷ 475. Séismes historiques des catalogues de l'INGV. Hypothèses : constante `SEIS_HYP`. Indépendant du climat : scénario et année grisés.
+- **Mouvements sociaux (France)** : manifestations qui perturbent les lignes de centre-ville (les grèves du personnel ne sont pas couvertes). Score : statut de la ville (35 %), population (35 %), part des lignes qui passent par un lieu de manifestation (30 %, d'après les tracés GTFS). Environ 9 journées perturbantes par an en moyenne nationale 2016–2025, modulées selon le statut de la ville ; une journée coûte 25 % du coût journalier des lignes touchées. Lieux et références : `data/social.json` (presse locale, arrêtés municipaux, communiqués de préfecture, appels intersyndicaux, tous testés en novembre 2026 ; centres-villes présumés signalés comme tels). Hypothèses : constante `SOC_HYP`.
+- **Fiche identité** : client, modes et chiffres clés de ratpdev.com ; données financières et contractuelles fictives (`data/identity.json`), hors de tout calcul de risque.
 - **Scénarios** : SSP1-2.6 est approché par RCP4.5 pour l'inondation, car Aqueduct ne fournit que RCP4.5 et RCP8.5.
 - **Risque financier** : ordre de grandeur du coût annuel de chaque aléa, en euros 2026, pour chaque année et chaque scénario.
   - *Assiette* : budget d'exploitation annuel estimé de chaque réseau, à partir des chiffres publiés (effectif × 95 k€, flotte, km de ligne, voyages ou population), corrigé d'un indice de coût du pays. Détail dans `scripts/prepare_finance.py`.
@@ -158,6 +175,11 @@ La méthode complète est détaillée dans la page, rubrique « Méthode et sour
 | Tracés GTFS (23 réseaux) | [transport.data.gouv.fr](https://transport.data.gouv.fr/) | Licence Ouverte ou ODbL selon le jeu |
 | Métro, funiculaires, tramways TCL | [data.grandlyon.com](https://data.grandlyon.com/) | selon le jeu |
 | Orlyval | [Île-de-France Mobilités](https://data.iledefrance-mobilites.fr/) | ODbL |
+| Feux de forêt (États-Unis) | [FEMA, National Risk Index](https://hazards.fema.gov/nri/) (service ArcGIS « National_Risk_Index_Counties ») | domaine public |
+| Zones sismiques de Toscane | Regione Toscana, DGRT 421/2014, relevées sur [tuttitalia.it](https://www.tuttitalia.it/toscana/provincia-di-firenze/rischio-sismico/) | selon la source |
+| Contours des communes italiennes | [openpolis, geojson-italy](https://github.com/openpolis/geojson-italy) | CC BY 4.0 (ISTAT) |
+| Séismes historiques | [INGV, CPTI15](https://emidius.mi.ingv.it/CPTI15-DBMI15/) et [CFTI5Med](https://storing.ingv.it/cfti/cfti5/), Protezione Civile, rapports d'événements | selon la source |
+| Lieux de manifestation | sources citées dans `data/social.json` ; géocodage [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/) | ODbL pour les coordonnées |
 
 Les jeux sous ODbL imposent de citer la source et de partager à l'identique les données dérivées, ici `data/lines.json.gz`. Vérifier la licence de chaque jeu avant de rendre le dépôt public.
 
@@ -173,7 +195,9 @@ Les jeux sous ODbL imposent de citer la source et de partager à l'identique les
 
 `scripts/prepare_basemap.py` régénère le fond de carte (`data/basemap.json.gz`) ; à relancer si des réseaux ou des tracés sont ajoutés. Il télécharge les données IGN et Natural Earth et demande `shapely` et `geopandas` (`pip install -r requirements-dev.txt`).
 
-Les autres jeux (`temp_grids`, `water`, `lines`, ainsi que `climate_raw` et `flood` pour les 90 réseaux exploités) ont été extraits une fois des sources ci-dessus et sont versionnés tels quels. Leur extraction n'est pas automatisée dans ce dépôt : la plupart des sources sont des services web ou des rasters volumineux.
+**Aléas limités à une partie des réseaux** : un réseau est évalué pour les feux de forêt, le séisme ou les mouvements sociaux s'il figure dans `data/wildfire.json`, `data/seismic.json` ou `data/social.json`, sous son nom affiché dans la carte (`nom` de `networks.json`, sinon la ville). Pour étendre le séisme à une autre filiale, y ajouter une entrée de même forme (contours TopoJSON des communes avec leur zone, séismes historiques). `build.py` refuse toute clé qui ne correspond à aucun réseau. La fiche identité (`data/identity.json`) suit la même règle : y remplacer les valeurs fictives par les données réelles, puis passer `fictif` à `false` pour retirer la mention « valeurs fictives ».
+
+Les autres jeux (`temp_grids`, `water`, `lines`, `wildfire`, `seismic`, ainsi que `climate_raw` et `flood` pour les 90 réseaux exploités) ont été extraits une fois des sources ci-dessus et sont versionnés tels quels. Leur extraction n'est pas automatisée dans ce dépôt : la plupart des sources sont des services web ou des rasters volumineux.
 
 ## Historique
 
@@ -188,3 +212,4 @@ Les autres jeux (`temp_grids`, `water`, `lines`, ainsi que `climate_raw` et `flo
 - **v9** : optimisation (page prête en 0,5 s au lieu de 0,8 s, changement d'année 2 à 3 fois plus rapide, déplacements sans à-coups, mémoire −40 % au démarrage), bibliothèques intégrées (fonctionnement hors ligne), export CSV téléchargé si la copie est refusée, version « Alpha V0.mois.jour.n ».
 - **v10** : charte graphique RATP Dev (Menthe, Bleu institutionnel, gris de la palette, Montserrat et Parisine Office / Calibri, bandeau de marque, emplacement du logotype), couleurs des données sur la palette avec les codes usuels (chaleur du jaune au rouge, eau en bleus), polices intégrées (plus aucun appel à Internet), version « Alpha V0.aa.mois.jour.n ».
 - **v11** : prospects en appel d'offres (Boston, Melbourne, Dublin), analysés comme les filiales et distingués par la couleur Framboise et une forme carrée ; regroupements inchangés au zoom manuel, tous les points et noms après un clic sur une zone ou le choix d'un pays ; plans de réseau affichés à la demande ; liens utiles dans chaque fiche.
+- **v12** : « Risques climatiques » devient « Analyse aléas » ; feux de forêt pour les réseaux des États-Unis (FEMA), séisme pour Autolinee Toscane (zones sismiques des 273 communes, séismes historiques), mouvements sociaux pour les réseaux français (lieux de manifestation, tronçons de lignes historiquement perturbés, références) ; scénario et année grisés pour les aléas indépendants du climat ; fiche identité de chaque filiale (valeurs financières et contractuelles fictives), reprise dans les exports CSV ; calendrier de projet de chaque prospect (préqualification, revues Bronze, Silver et Gold, offre rendue, décision ; phase en cours déduite de la date du jour, dates fictives).
