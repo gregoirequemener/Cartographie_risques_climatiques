@@ -418,6 +418,12 @@ button, input, select { font: inherit; color: inherit; }
 .tl-today { position: absolute; top: -20px; transform: translateX(-50%); padding: 0 4px; border-radius: 3px; background: var(--accent-wash); color: var(--accent); font: 600 10px/1.5 var(--font-body); white-space: nowrap; }
 .tl-today::after { content: ""; position: absolute; left: 50%; top: 100%; height: 6px; border-left: 1.5px solid var(--accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Feux de forêt : icône de flamme des grands feux historiques (plus sombre pour les feux récents) */
+.fire-ic { background: none; border: 0; }
+.fire-ic svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
+.fire-ic path { stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: round; }
+.ln-k .fl { display: inline-block; width: 13px; height: 13px; }
+.fl svg { display: block; width: 100%; height: 100%; }
 .doc-tag { display: inline-block; padding: 0 5px; border-radius: 3px; font: 600 10.5px/1.5 var(--font-body); background: var(--r4); color: var(--on-r4); }
 .doc-tag.pres { background: none; color: var(--ink-2); border: 1px dashed var(--muted); }
 .refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
@@ -566,6 +572,18 @@ details.more[open] summary { margin-bottom: 8px; }
           <div class="ov-body" id="sz-body">
             <div class="ln-legend" id="sz-legend"></div>
             <p class="ov-note">Zone sismique de chaque commune (classification régionale) ; cercles : épicentres des principaux séismes historiques.</p>
+          </div>
+        </section>
+        <section class="ov-sec" id="wf-sec" hidden>
+          <label class="switch" for="wf-on"><span>Zones de feu probable (comtés)</span><input type="checkbox" id="wf-on" role="switch" checked></label>
+          <div class="ov-body" id="wf-body">
+            <div class="ov-sub" id="wf-sub"></div>
+            <div class="ln-legend" id="wf-legend"></div>
+          </div>
+          <label class="switch" for="wh-on"><span>Grands feux depuis 2000</span><input type="checkbox" id="wh-on" role="switch" checked></label>
+          <div class="ov-body" id="wh-body">
+            <div class="ln-legend" id="wh-legend"></div>
+            <p class="ov-note">Périmètres officiels (NIFC) des feux de plus de 400 ha à moins de 60 km d’un réseau.</p>
           </div>
         </section>
         <section class="ov-sec" id="sm-sec" hidden>
@@ -784,11 +802,17 @@ const WF_HYP = {
   w: 0.6,     // score = 60 % probabilité de feu + 40 % rang national du taux de perte des bâtiments (FEMA)
   bp: [[0, 0], [0.0001, 10], [0.0005, 25], [0.001, 35], [0.003, 55], [0.006, 70], [0.012, 85], [0.02, 95], [0.03, 100]],
 };
+/* Historique : grands feux depuis 2000 (≥ 400 ha) à moins de 60 km du réseau, d'après les périmètres NIFC */
+const WF_HIST = NETWORKS.map((_, i) => {
+  const w = WF_BY[i]; if (!w) return null;
+  const list = (w.feux || []).map(([j, d]) => ({ ...WILDFIRE.feux[j], j, d }));
+  return { list, n: list.length, ha: list.reduce((s, F) => s + F.ha, 0), recent: list.filter(F => F.an >= 2015).length, inside: list.filter(F => F.d === 0) };
+});
 function wfMetrics(i, dT, y) {
   const w = WF_BY[i]; if (!w) return ZERO;
   const on = finOn(i, y) ? 1 : 0, b = FIN[i].b * 1000, trips = RID[i].v * 1e6;
   const f = Math.max(0.5, 1 + WF_HYP.clim * dT), p = w.p * f;
-  const m = { dT, f, p, pf: p * 100, score: WF_HYP.w * pw(WF_HYP.bp, p) + (1 - WF_HYP.w) * w.pct, assets: assetsOf(i) };
+  const m = { dT, f, p, pf: p * 100, score: WF_HYP.w * pw(WF_HYP.bp, p) + (1 - WF_HYP.w) * w.pct, assets: assetsOf(i), nf: WF_HIST[i].n, haf: WF_HIST[i].ha };
   m.d = on * m.assets * w.alr * f;                        // dommages matériels attendus (k€/an)
   m.days = WF_HYP.days * p; m.bi = on * b / 365 * m.days; // pertes d'exploitation attendues (k€/an)
   m.fin = m.d + m.bi; m.finp = m.fin / b * 100;
@@ -801,6 +825,7 @@ const REF_WF = NETWORKS.map((_, i) => wfMetrics(i, 0, null));
 const IND_WF = {
   score: { label: "Score feux de forêt", unit: "/ 100", cuts: [20, 40, 60, 80], dec: 0 },
   pf: { label: "Probabilité annuelle de feu", unit: "% par an", cuts: [0.02, 0.1, 0.3, 0.8], dec: 2 },
+  haf: { label: "Grands feux depuis 2000 à moins de 60 km · surface brûlée", unit: "ha", cuts: [1000, 10000, 50000, 150000], dec: 0, fmt: fmtPax }, // fmtPax : arrondi et « k » dans les pastilles
   ...money,
   pax: { label: "Voyageurs perturbés par an", unit: "voyageurs/an", cuts: [100, 1000, 10000, 100000], dec: 0, fmt: fmtPax },
 };
@@ -954,7 +979,7 @@ panelBtn.addEventListener("click", () => {
 /* ---------- Carte ---------- */
 const map = L.map("map", { zoomControl: false, minZoom: 2, maxZoom: 15, zoomSnap: 0.25, zoomDelta: 0.5, wheelDebounceTime: 80, wheelPxPerZoomLevel: 120 });
 L.control.zoom({ position: "topright", zoomInTitle: "Zoomer", zoomOutTitle: "Dézoomer" }).addTo(map);
-map.attributionControl.setPrefix(false).addAttribution('Climat : Banque mondiale (CMIP6) · Inondation : WRI Aqueduct · Feux : FEMA · Séisme : Regione Toscana, INGV, ISTAT (openpolis) · Lieux : OpenStreetMap · Relief : AWS Terrain Tiles · Fonds : IGN (BD TOPO), Natural Earth, US Census · Réseaux : ratpdev.com');
+map.attributionControl.setPrefix(false).addAttribution('Climat : Banque mondiale (CMIP6) · Inondation : WRI Aqueduct · Feux : FEMA, NIFC, US Census · Séisme : Regione Toscana, INGV, ISTAT (openpolis) · Lieux : OpenStreetMap · Relief : AWS Terrain Tiles · Fonds : IGN (BD TOPO), Natural Earth, US Census · Réseaux : ratpdev.com');
 map.createPane("base"); map.getPane("base").style.zIndex = 200;
 map.createPane("admin"); map.getPane("admin").style.zIndex = 250;
 const renderer = L.canvas({ padding: 0.5, pane: "base" }), adminRenderer = L.canvas({ padding: 0.5, pane: "admin" });
@@ -1154,7 +1179,7 @@ map.on("mousemove", e => {
 map.on("mouseout", () => { probe.textContent = "Survolez la carte pour lire les valeurs."; });
 gridsReady.then(() => {
   for (const k in TEMP.fields) TEMP.fields[k] = null; // images décodées : chaînes base64 libérées
-  if (OV.on) refreshOverlay(); if (state.sel != null) renderDrawer();
+  if (OV.on) refreshOverlay(); if (state.sel != null) renderDrawer(); refreshWfLayer(true); // comtés : réchauffement local désormais connu
 });
 
 /* ---------- Aléa inondation : fenêtres WRI Aqueduct (~1 km), MNT, cours d'eau ---------- */
@@ -1395,8 +1420,10 @@ function setLayer(k, on) {
   if (k === "re") { RE.on = on; if (on) { if (!map.hasLayer(reliefLayer)) reliefLayer.addTo(map); renderReLegend(); } else map.removeLayer(reliefLayer); syncSea(); }
   if (k === "sz") { SZ.on = on; syncHazardLayers(); }
   if (k === "sm") { SM.on = on; syncHazardLayers(); }
+  if (k === "wf") { WFL.on = on; syncHazardLayers(); }
+  if (k === "wh") { WFL.hist = on; syncHazardLayers(); }
 }
-["fl", "wa", "re", "sz", "sm"].forEach(k => document.getElementById(k + "-on").addEventListener("change", e => setLayer(k, e.target.checked)));
+["fl", "wa", "re", "sz", "sm", "wf", "wh"].forEach(k => document.getElementById(k + "-on").addEventListener("change", e => setLayer(k, e.target.checked)));
 
 /* Calques des aléas séisme (zone sismique de chaque commune, épicentres historiques) et mouvements sociaux (lieux de manifestation),
    affichés seulement avec leur aléa ; reconstruits à chaque affichage pour suivre les couleurs du thème */
@@ -1438,6 +1465,11 @@ function renderHzLegends() {
   const key = (k, l, round) => `<span class="ln-k"><i style="background:${riskColorResolved(k)};height:${round ? 10 : 8}px;${round ? "width:10px;border-radius:50%" : ""}"></i>${l}</span>`;
   if (state.hz === "seismic") document.getElementById("sz-legend").innerHTML = [2, 3, 4].map(z => key(ZONE_K[z], `zone ${z}`)).join("") + key(4, "épicentre", true);
   if (state.hz === "social") document.getElementById("sm-legend").innerHTML = key(4, "parcours documenté") + key(3, "lieu documenté", true) + key(2, "centre-ville présumé", true);
+  if (state.hz === "wildfire") {
+    const c = IND_WF.pf.cuts, f = v => fmtN(v, v < 0.1 ? 2 : 1);
+    document.getElementById("wf-legend").innerHTML = [1, 2, 3, 4].map(k => key(k, k < 4 ? `${f(c[k - 1])}–${f(c[k])} %` : `≥ ${f(c[3])} %`)).join("");
+    document.getElementById("wh-legend").innerHTML = `<span class="ln-k"><span class="fl" style="color:${FIRE_COL.recent}">${FLAME}</span>depuis ${FIRE_RECENT}</span><span class="ln-k"><span class="fl" style="color:${FIRE_COL.old}">${FLAME}</span>2000–${FIRE_RECENT - 1}</span>`;
+  }
 }
 function syncHazardLayers() {
   for (const l of [seisLayer, socLayer]) if (l) map.removeLayer(l);
@@ -1445,7 +1477,72 @@ function syncHazardLayers() {
   socLayer = state.hz === "social" && SM.on ? buildSocLayer().addTo(map) : null;
   document.getElementById("sz-sec").hidden = state.hz !== "seismic";
   document.getElementById("sm-sec").hidden = state.hz !== "social";
+  syncWfLayers();
   renderHzLegends();
+}
+
+/* Feux de forêt (États-Unis) : zones de feu probable — probabilité annuelle FEMA de chaque comté, aggravée selon le réchauffement
+   du jour le plus chaud projeté au centre du comté (grille CMIP6, même hypothèse que pour les réseaux) — et grands feux depuis 2000
+   (périmètres NIFC, flamme dimensionnée selon la surface brûlée). Calques construits une fois, recolorés selon l'année et le scénario. */
+const WFL = { on: true, hist: true, key: "" };
+const FIPS_ST = { "01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO", "09": "CT", "10": "DE", "11": "DC", "12": "FL", "13": "GA", "15": "HI", "16": "ID", "17": "IL", "18": "IN", "19": "IA", "20": "KS", "21": "KY", "22": "LA", "23": "ME", "24": "MD", "25": "MA", "26": "MI", "27": "MN", "28": "MS", "29": "MO", "30": "MT", "31": "NE", "32": "NV", "33": "NH", "34": "NJ", "35": "NM", "36": "NY", "37": "NC", "38": "ND", "39": "OH", "40": "OK", "41": "OR", "42": "PA", "44": "RI", "45": "SC", "46": "SD", "47": "TN", "48": "TX", "49": "UT", "50": "VT", "51": "VA", "53": "WA", "54": "WV", "55": "WI", "56": "WY", "72": "PR" };
+const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 3.6-2.6 5.4-2.6 9.1a2.6 2.6 0 0 0 5.2.2c0-1.2-.4-2.1-.9-3 2 1 4.3 3.6 4.3 6.9a6 6 0 0 1-12 0c0-5.6 5.3-7.6 6-13.2z" fill="currentColor"/></svg>';
+const FIRE_RECENT = 2015, FIRE_COL = { old: "#f0aa00", recent: "#6b1611" }; // Or pour 2000–2014, bordeaux pour les feux récents
+let wfCountyLayer = null, wfFireLayer = null, WF_C = null;
+function wfCountyData() { // comtés décodés une fois : géométrie, centre, probabilité de référence
+  if (WF_C) return WF_C;
+  const T = WILDFIRE.comtes, fc = topojson.feature(T, T.objects.comtes);
+  fc.features.forEach((f, j) => {
+    let s = 90, w = 180, n = -90, e = -180;
+    const walk = c => typeof c[0] === "number" ? (s = Math.min(s, c[1]), n = Math.max(n, c[1]), w = Math.min(w, c[0]), e = Math.max(e, c[0])) : c.forEach(walk);
+    walk(f.geometry.coordinates);
+    const [nm, st] = T.nm[j].split("|");
+    f.properties = { j, p: T.p[j], pct: T.pct[j], nm, st: FIPS_ST[st] || st, la: (s + n) / 2, lo: (w + e) / 2 };
+  });
+  return (WF_C = fc);
+}
+function wfCountyP(pr) { // probabilité annuelle projetée pour l'année et le scénario affichés
+  const f = typeof TG !== "undefined" && TG["txx|base"] ? field("txx", "anom", state.scen, state.year) : null;
+  const dT = f ? sample(f, pr.la, pr.lo) : 0;
+  return { p: pr.p * Math.max(0.5, 1 + WF_HYP.clim * (isNaN(dT) ? 0 : dT)), dT: isNaN(dT) ? 0 : dT };
+}
+const wfClass = pPct => IND_WF.pf.cuts.reduce((k, c) => k + (pPct >= c ? 1 : 0), 0);
+function styleWfCounty(f) {
+  const k = wfClass(wfCountyP(f.properties).p * 100);
+  return k ? { fillColor: riskColorResolved(k), fillOpacity: 0.08 + 0.08 * k, color: riskColorResolved(k), weight: 0.3, opacity: 0.35 } : { fillOpacity: 0, opacity: 0, weight: 0 }; // discret : les feux historiques restent lisibles
+}
+function wfCountyTip(l) {
+  const pr = l.feature.properties, { p, dT } = wfCountyP(pr);
+  return `<b>Comté de ${esc(pr.nm)}, ${esc(pr.st)}</b><br>Probabilité annuelle de feu : <b>${fmtN(p * 100, 2)} %</b> en ${state.year} (${SCEN.find(s => s.key === state.scen).label})<br>`
+    + `<small>FEMA, climat actuel : ${fmtN(pr.p * 100, 2)} % · jour le plus chaud ${signed(dT, 1)} °C · taux de perte : ${pr.pct}<sup>e</sup> percentile national</small>`;
+}
+function buildWfCounties() {
+  return L.geoJSON(wfCountyData(), { renderer: hzFillRenderer, pane: "hzfill", style: styleWfCounty, onEachFeature: (f, l) => l.bindTooltip(wfCountyTip, { sticky: true }) });
+}
+const decRing = e => { const out = []; let x = 0, y = 0; for (let q = 0; q < e.length; q += 2) { x += e[q]; y += e[q + 1]; out.push([y / 1000, x / 1000]); } return out; };
+function buildWfFires() {
+  const g = L.layerGroup(), ren = L.canvas({ padding: 0.5, pane: "hzmark" });
+  WILDFIRE.feux.forEach((F, j) => {
+    const col = F.an >= FIRE_RECENT ? FIRE_COL.recent : FIRE_COL.old, tip = `<b>${esc(F.n)} · ${F.an}</b><br>${fmtN(F.ha)} ha brûlés (${fmtN(F.ha / 100)} km²)`;
+    g.addLayer(L.polygon(F.r.map(decRing), { renderer: ren, pane: "hzmark", color: col, weight: 1.5, opacity: 0.95, fillColor: col, fillOpacity: 0.28 }).bindTooltip(tip, { sticky: true }));
+    const sz = Math.round(Math.max(14, Math.min(32, 12 + 7 * Math.log10(F.ha / 400))));
+    g.addLayer(L.marker(F.c, { pane: "hzmark", keyboard: false, icon: L.divIcon({ className: "fire-ic", html: `<span style="color:${col};display:block;width:${sz}px;height:${sz}px">${FLAME}</span>`, iconSize: [sz, sz], iconAnchor: [sz / 2, sz * 0.9] }) }).bindTooltip(tip, { direction: "top", offset: [0, -sz * 0.6] }));
+  });
+  return g;
+}
+function syncWfLayers() {
+  const on = state.hz === "wildfire";
+  document.getElementById("wf-sec").hidden = !on;
+  if (on && WFL.on) { if (!wfCountyLayer) wfCountyLayer = buildWfCounties(); if (!map.hasLayer(wfCountyLayer)) wfCountyLayer.addTo(map); refreshWfLayer(true); }
+  else if (wfCountyLayer && map.hasLayer(wfCountyLayer)) map.removeLayer(wfCountyLayer);
+  if (on && WFL.hist) { if (!wfFireLayer) wfFireLayer = buildWfFires(); if (!map.hasLayer(wfFireLayer)) wfFireLayer.addTo(map); }
+  else if (wfFireLayer && map.hasLayer(wfFireLayer)) map.removeLayer(wfFireLayer);
+}
+function refreshWfLayer(force = false) { // recoloration des comtés (année, scénario, thème)
+  if (state.hz !== "wildfire") return;
+  const key = `${state.scen}|${state.year}|${typeof TG !== "undefined" && !!TG["txx|base"]}`;
+  if (wfCountyLayer && map.hasLayer(wfCountyLayer) && (force || key !== WFL.key)) { wfCountyLayer.setStyle(styleWfCounty); WFL.key = key; }
+  document.getElementById("wf-sub").textContent = `Probabilité annuelle de feu · ${state.year} · ${SCEN.find(s => s.key === state.scen).label}`;
 }
 const seisBounds = i => L.geoJSON(SEIS_GEO[i].fc).getBounds();
 const socBounds = i => { const n = NETWORKS[i], pts = SOC_BY[i].lieux.flatMap(l => l.pts); return L.latLngBounds(pts.length ? pts : [[n.la, n.lo]]).pad(0.3); };
@@ -1692,8 +1789,11 @@ function scoreKpis(vis, word, highLabel = "Réseaux en risque élevé ou très �
     + kpiBox(highLabel, `${high}<small> / ${vis.length}</small>`, evo(`${signed(high - highBase)} vs 2026`));
 }
 function renderKpisWf(vis) {
+  const fires = new Set(vis.flatMap(i => WF_HIST[i].list.map(F => F.j))), hit = vis.filter(i => WF_HIST[i].inside.length).length;
   document.getElementById("kpis").innerHTML = scoreKpis(vis, "feux de forêt")
     + kpiBox("Probabilité annuelle de feu moyenne", `${fmtN(meanOf(vis.map(i => cur(i).pf)), 2)}<small> %</small>`, `réf. 1995–2014 : ${fmtN(meanOf(vis.map(i => REF[i].pf)), 2)} %`)
+    + `<div class="kpi wide"><span class="k-label">Grands feux depuis 2000 à moins de 60 km d’un réseau</span><span class="k-val num">${fires.size}<small> feux</small></span>
+      <span class="k-delta">${fmtN([...fires].reduce((s, j) => s + WILDFIRE.feux[j].ha, 0) / 100)} km² brûlés · ${hit} réseau${hit > 1 ? "x" : ""} dont le point est dans le périmètre d’un feu · source NIFC</span></div>`
     + paxKpi(vis);
 }
 function renderKpisSeis(vis) {
@@ -1754,6 +1854,7 @@ function renderDrawerWf(i) {
         <dt>Surface exposée</dt><dd class="num">${fmtN(w.exp)} km² sur ${fmtN(w.aire)} km² (comté)</dd></dl>
       <p class="note">FEMA National Risk Index, au comté qui contient le point du réseau. La probabilité de feu progresse de ${fmtN(WF_HYP.clim * 100)} % par °C de réchauffement du jour le plus chaud (CMIP6, ${scen.label}).</p>
     </section>
+    ${wfHistSection(i)}
     ${paxSection(i, m, m26, r)}
     <section class="sec">
       <h4>Composition du score</h4>
@@ -1764,6 +1865,24 @@ function renderDrawerWf(i) {
     <section class="sec"><h4>Pour aller plus loin</h4><ul class="links"><li><a href="${esc(wfr)}" target="_blank" rel="noopener">${esc(w.comte)} : Wildfire Risk to Communities (USDA Forest Service) ↗</a><small>Carte et indicateurs du comté</small></li></ul></section>
     ${linksSection(i)}`;
   bindTraj(document.getElementById("traj"), ch);
+  const sh = document.getElementById("wf-show");
+  if (sh) sh.addEventListener("click", () => {
+    setLayer("wh", true); setLayer("wf", true);
+    const n = NETWORKS[i], b = L.latLngBounds([[n.la, n.lo]]);
+    WF_HIST[i].list.forEach(F => F.r.forEach(r => decRing(r).forEach(p => b.extend(p))));
+    fitTo(b.pad(0.05), 10);
+  });
+}
+function wfHistSection(i) {
+  const H = WF_HIST[i], src = (WILDFIRE.sources_feux || [])[0];
+  if (!H.n) return `<section class="sec"><h4>Grands feux depuis 2000</h4><p class="note" style="margin:0">Aucun feu de plus de 400 ha recensé à moins de 60 km depuis 2000 (NIFC).</p></section>`;
+  const rows = H.list.slice(0, 8).map(F => `<tr><td>${F.an}</td><td style="text-align:left"><span class="fl" style="display:inline-block;width:12px;height:12px;vertical-align:-1px;color:${F.an >= FIRE_RECENT ? FIRE_COL.recent : FIRE_COL.old}">${FLAME}</span> ${esc(F.n)}</td><td>${fmtN(F.ha)}</td><td>${F.d === 0 ? "<b>sur le réseau</b>" : fmtN(F.d) + " km"}</td></tr>`).join("");
+  const big = H.list[0];
+  return `<section class="sec"><h4>Grands feux depuis 2000 · 60 km</h4>
+    <p class="note" style="margin:0 0 8px">${H.n} feu${H.n > 1 ? "x" : ""} de plus de 400 ha, ${fmtN(H.ha / 100)} km² brûlés au total${H.recent ? `, dont ${H.recent} depuis 2015` : ""}. Le plus étendu : <b>${esc(big.n)}</b> (${big.an}, ${fmtN(big.ha)} ha)${H.inside.length ? `. Le point du réseau est dans le périmètre de ${H.inside.map(F => `${esc(F.n)} (${F.an})`).join(", ")}` : ""}.</p>
+    <table class="ind-table"><thead><tr><th>Année</th><th style="text-align:left">Feu</th><th>Surface (ha)</th><th>Distance</th></tr></thead><tbody>${rows}</tbody></table>
+    ${H.n > 8 ? `<p class="note">… et ${H.n - 8} autre${H.n - 8 > 1 ? "s" : ""} feu${H.n - 8 > 1 ? "x" : ""}.</p>` : ""}
+    <p class="note"><button type="button" class="link-btn" id="wf-show">Afficher les périmètres et les zones de feu probable sur la carte</button>${src ? ` · <a href="${esc(src.u)}" target="_blank" rel="noopener">source : NIFC ↗</a>` : ""}</p></section>`;
 }
 
 const PROV_IT = { MS: "Massa-Carrara", LU: "Lucques", PT: "Pistoia", FI: "Florence", PO: "Prato", AR: "Arezzo", SI: "Sienne", GR: "Grosseto", LI: "Livourne", PI: "Pise" };
@@ -1861,8 +1980,8 @@ async function copyOther(btn, vis) { // export CSV des aléas feux de forêt, s�
   const hz = state.hz, q = v => `"${String(v).replace(/"/g, '""')}"`, f2 = x => Number.isFinite(x) ? x.toFixed(2) : "";
   const common = ["reseau", "ville", "pays", "statut", "mode_principal", "score", "classe"];
   const spec = {
-    wildfire: [["scenario", "annee", "comte", "probabilite_feu_pct_an", "facteur_climatique", "note_fema", "taux_perte_batiments_pour_mille", "score_2026", "score_reference_1995_2014", "budget_estime_MEUR", "valeur_actifs_MEUR", "dommages_kEUR_an", "pertes_exploitation_kEUR_an", "cout_annuel_attendu_kEUR", "cout_pct_budget", "voyageurs_perturbes_an"],
-      (i, m) => [state.scen, state.year, `${WF_BY[i].comte}, ${WF_BY[i].etat}`, m.pf.toFixed(3), f2(m.f), WF_BY[i].note, (WF_BY[i].alr * 1000).toFixed(4), M[state.scen][2026][i].score.toFixed(1), REF[i].score.toFixed(1), f2(FIN[i].b), f2(m.assets / 1000), m.d.toFixed(1), m.bi.toFixed(1), m.fin.toFixed(1), m.finp.toFixed(3), m.pax.toFixed(0)]],
+    wildfire: [["scenario", "annee", "comte", "probabilite_feu_pct_an", "facteur_climatique", "note_fema", "taux_perte_batiments_pour_mille", "score_2026", "score_reference_1995_2014", "budget_estime_MEUR", "valeur_actifs_MEUR", "dommages_kEUR_an", "pertes_exploitation_kEUR_an", "cout_annuel_attendu_kEUR", "cout_pct_budget", "voyageurs_perturbes_an", "grands_feux_depuis_2000_60km", "surface_brulee_ha"],
+      (i, m) => [state.scen, state.year, `${WF_BY[i].comte}, ${WF_BY[i].etat}`, m.pf.toFixed(3), f2(m.f), WF_BY[i].note, (WF_BY[i].alr * 1000).toFixed(4), M[state.scen][2026][i].score.toFixed(1), REF[i].score.toFixed(1), f2(FIN[i].b), f2(m.assets / 1000), m.d.toFixed(1), m.bi.toFixed(1), m.fin.toFixed(1), m.finp.toFixed(3), m.pax.toFixed(0), m.nf, m.haf]],
     seismic: [["communes", "part_zone_1_2_pct", "acceleration_moyenne_g", "budget_estime_MEUR", "valeur_actifs_MEUR", "cout_annuel_attendu_kEUR", "cout_pct_budget", "voyageurs_perturbes_an"],
       (i, m) => [SEIS_GEO[i].n, m.z2.toFixed(1), m.pga.toFixed(3), f2(FIN[i].b), f2(m.assets / 1000), m.fin.toFixed(1), m.finp.toFixed(3), m.pax.toFixed(0)]],
     social: [["statut_ville", "population", "lieux_documentes", "journees_perturbantes_an", "part_lignes_touchees_pct", "km_traces_dans_perimetres", "budget_estime_MEUR", "cout_journee_kEUR", "cout_annuel_kEUR", "cout_pct_budget", "voyageurs_perturbes_an"],
@@ -2893,7 +3012,9 @@ document.getElementById("method").innerHTML = `
   <p><b>Aléa</b> : FEMA National Risk Index (version en ligne en novembre 2026), au comté qui contient le point du réseau : probabilité annuelle de feu (fréquence annualisée, issue des probabilités de brûlage de l’USDA Forest Service), taux de perte annuel attendu des bâtiments et son rang national. Les ${Object.keys(WILDFIRE.networks).length} réseaux des États-Unis sont évalués, prospects compris.</p>
   <p><b>Évolution</b> : probabilité de 1995–2014 × (1 + 0,4 × réchauffement du jour le plus chaud, CMIP6), soit +40 % par °C. Hypothèse forfaitaire, prudente au regard de la hausse des surfaces brûlées observée dans l’Ouest américain.</p>
   <p><b>Score</b> : 60 % probabilité annuelle de feu (note 100 à 3 % par an) + 40 % rang national du taux de perte des bâtiments. <b>Coût</b> : dommages = valeur des actifs exploités (mêmes multiples que pour l’inondation) × taux de perte des bâtiments du comté × facteur climatique ; pertes d’exploitation = budget journalier × 120 × probabilité annuelle de feu (jours-équivalents d’interruption totale : évacuations, routes fermées, fumées). <b>Voyageurs perturbés</b> : fréquentation journalière × ces mêmes jours.</p>
-  <p><b>Limites</b> : une valeur par comté, alors que les grands comtés de l’Ouest mêlent villes et forêts ; fumées des feux lointains non comptées.</p>
+  <p><b>Grands feux historiques</b> : périmètres officiels de l’historique interagences des feux (NIFC, couches 2000s, 2010s et 2020s), feux de plus de 1 000 acres (≈ 400 ha) depuis 2000 dont le périmètre passe à moins de 60 km du point du réseau, brûlages dirigés exclus. Sur la carte, une flamme par feu, d’autant plus grande que la surface brûlée est étendue, rouge depuis 2015 et or avant.</p>
+  <p><b>Zones de feu probable</b> : probabilité annuelle de feu de chaque comté des États-Unis (FEMA), multipliée par le même facteur climatique que pour les réseaux, calculé au centre du comté à partir du réchauffement du jour le plus chaud (grille CMIP6 du calque températures), pour l’année et le scénario affichés. Comtés sous 0,01 % par an non dessinés ; contours us-atlas (US Census) simplifiés à ~2 km.</p>
+  <p><b>Limites</b> : une valeur par comté, alors que les grands comtés de l’Ouest mêlent villes et forêts ; fumées des feux lointains non comptées ; l’historique ne dit pas si le service a été interrompu.</p>
   <h3 style="margin:14px 0 0;font:700 12.5px var(--font-display);color:var(--title)">Séisme (Autolinee Toscane)</h3>
   <p><b>Aléa</b> : classification sismique des 273 communes de Toscane (délibération régionale DGRT 421 du 26 mai 2014) : zone 2 (0,15 &lt; ag ≤ 0,25 g), zone 3 (0,05 à 0,15 g), zone 4 (ag ≤ 0,05 g), où ag est l’accélération du sol qui a 10 % de chances d’être dépassée en 50 ans (période de retour 475 ans). Chaque zone est pondérée par sa part de la surface desservie (contours des communes : openpolis). Autolinee Toscane exploite le réseau de bus de toute la région ; d’autres réseaux pourront être ajoutés dans <code>data/seismic.json</code>.</p>
   <p><b>Score</b> : accélération moyenne du territoire (zone 2 : 0,20 g ; zone 3 : 0,10 g ; zone 4 : 0,04 g), note 100 à 0,35 g. Aléa indépendant du climat : le scénario et l’année sont sans effet.</p>
@@ -2931,6 +3052,7 @@ function renderAll(withDrawer = true) {
   renderKpis(vis); renderFinKpis(vis); renderDistrib(vis); renderEvo(vis); renderRank(vis); renderLegend();
   updateMarkers(mapList());
   if (withDrawer && state.sel != null) renderDrawer();
+  refreshWfLayer(); // zones de feu probable : couleurs de l'année et du scénario
 }
 renderAll();
 onZoom();

@@ -119,6 +119,29 @@ button, input { font: inherit; color: inherit; }
 .btn { flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; font-size: 12.5px; }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+/* Impact financier et plan d'adaptation */
+.fin h2 { font-size: 13px; }
+.fin .sub { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th, .tbl td { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl thead th { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+.tbl td small { display: block; color: var(--muted); font-size: 11px; }
+.tbl tr.tot td { font-weight: 700; border-bottom: 0; }
+.plan { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; border: 0; }
+.plan legend { padding: 0; margin-bottom: 4px; font: 700 11px/1.2 var(--font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--title); }
+.plan .m { display: grid; grid-template-columns: auto 1fr auto; gap: 1px 8px; align-items: center; font-size: 12.5px; }
+.plan .m input[type=checkbox] { accent-color: var(--accent); margin: 0; }
+.plan .m small { grid-column: 2 / -1; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.plan select, .hyp input { padding: 3px 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: 12px; color: var(--ink); }
+.hyp { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+.hyp input { width: 86px; text-align: right; font-variant-numeric: tabular-nums; }
+.fin details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--accent); }
+.bilan { margin: 0; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.4; background: var(--paper); border: 1px solid var(--line); }
+.bilan.ok { background: var(--accent-wash); border-color: var(--accent); }
+.fict { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px dashed var(--muted); border-radius: 3px; font: 600 10px/1.5 var(--font-body); color: var(--muted); text-transform: none; letter-spacing: 0; vertical-align: 1px; }
+.leg-row .bd { width: 22px; height: 8px; border-radius: 4px; background: #e8730c; flex: none; }
+.leg-row .mr { width: 22px; height: 8px; border-radius: 1px; background: #9a958c; flex: none; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 600 14px var(--font-display); color: var(--muted); }
 .attrib { position: absolute; right: 8px; bottom: 6px; z-index: 2; font-size: 10.5px; color: var(--muted); background: color-mix(in srgb, var(--paper) 80%, transparent); padding: 1px 6px; border-radius: 4px; }
 @media (max-width: 900px) {
@@ -146,6 +169,7 @@ button, input { font: inherit; color: inherit; }
         <div class="sites" id="sites" style="margin-top:8px"></div>
       </section>
       <section class="card" id="card"></section>
+      <section class="card fin" id="fin" aria-live="polite"></section>
       <section>
         <h2>Situation</h2>
         <div class="locator" id="locator" style="margin-top:8px"></div>
@@ -154,6 +178,8 @@ button, input { font: inherit; color: inherit; }
         <summary>Méthode et sources</summary>
         <p><b>Zones inondables</b> : cartes du TRI Toulon-Hyères (Directive inondation, rapportage 2020, Géorisques) — débordement de cours d'eau (Eygoutier, Las, Faveyrolles…) et submersion marine, avec leurs classes de hauteur d'eau. Les scénarios sont cumulatifs : une crue plus rare inonde au moins les zones d'une crue plus fréquente. « Moyenne + climat » associe la crue moyenne au scénario de submersion avec élévation du niveau de la mer de 60 cm.</p>
         <p><b>Test de sensibilité</b> (curseur « Rehausser l'eau », hachures roses) : on compare le sol de chaque maille au niveau d'eau le plus bas du scénario dans un rayon de 150 m (sol + hauteur d'eau). Une maille est atteinte si l'écart est inférieur au rehaussement choisi. C'est une approche statique, sans modélisation hydraulique : elle repère les points bas d'un dépôt (embâcle, ruissellement, incertitude des cartes), elle ne prévoit pas une crue.</p>
+        <p><b>Impact financier</b> : pour chaque maille de l'emprise, la hauteur d'eau du scénario affiché (rehaussement compris) donne un taux de dommage, inspiré des courbes du JRC, appliqué à la valeur des bâtiments, des équipements et stocks, des surfaces extérieures et des bus remisés, supposés répartis sur l'emprise (hors d'usage à 0,8 m d'eau). L'indisponibilité du dépôt dure 2 jours + 30 jours × le taux de dommage. La moyenne annuelle combine les crues de 20, 100 et 1 000 ans (scénarios fréquent, moyen et extrême).</p>
+        <p><b>Plan d'adaptation</b> : boudins amovibles et muret protègent toute l'emprise tant que l'eau reste sous leur hauteur. Les boudins ne tiennent que s'ils sont posés à temps (80 % des cas par défaut). L'évacuation préventive met 80 % des bus à l'abri ; la mise hors d'eau des équipements réduit leurs dommages de 80 % sous 1 m d'eau. Le coût annuel du plan comprend l'annuité de l'investissement (taux d'actualisation, durée de vie), l'entretien et la mise en œuvre à chaque alerte. Le nombre de bus, les valeurs et les coûts des mesures sont des <b>hypothèses fictives</b>, modifiables dans la page, à remplacer par les données du dépôt et des devis.</p>
         <p><b>Niveau d'exposition</b> du site, pour la crue moyenne : <i>fort</i> s'il est inondé dès la crue fréquente, <i>élevé</i> s'il l'est en crue moyenne, <i>modéré</i> si au moins 3 % de l'emprise est à moins de 50 cm du niveau d'eau voisin, <i>limité</i> au-delà de 0,5 %, <i>faible</i> sinon.</p>
         <ul>
           <li>Emprises : parcelles cadastrales (Parcellaire Express, IGN) ; Brunet AX 566, Brégaillon AD 38 (déclaration ICPE, 306 av. Yitzhak Rabin), SEMR de Sainte-Musse AW 360 — ancien marché de gros, emprise <b>indicative</b> (plan masse non publié).</li>
@@ -190,6 +216,7 @@ button, input { font: inherit; color: inherit; }
         <div class="leg-row"><span class="leg-sw" style="background:repeating-linear-gradient(135deg,var(--sens) 0 3px,#f6c6d8 3px 6px)"></span>Atteint si l'eau monte (test)</div>
         <div class="leg-row"><span class="leg-sw" style="border:2px solid #64c3b9;background:transparent"></span>Emprise du dépôt</div>
         <div class="leg-row"><span class="leg-sw" style="background:#f0aa00"></span>Bâtiment du dépôt touché</div>
+        <div class="leg-row" id="leg-plan" hidden></div>
       </div>
       <div class="attrib">IGN (RGE ALTI, BD TOPO, BD ORTHO, cadastre) · Géorisques (TRI 2020) · OpenStreetMap</div>
     </main>
@@ -301,6 +328,147 @@ function renderCard() {
       <div class="kpi"><div class="k-label">Distance à la zone inondable</div><div class="k-val">${S.scen[state.scen].st.dist == null ? "—" : fmt(S.scen[state.scen].st.dist) + "<small> m</small>"}</div><div class="k-sub">${S.scen[state.scen].st.types.map(t => t === "submersion" ? "submersion marine" : "débordement").join(" et ") || "pas de zone cartographiée"}</div></div>
       <div class="kpi"><div class="k-label">Le dépôt est atteint si l'eau monte de</div><div class="k-val">${!Number.isFinite(st.minM) ? "> 25<small> m</small>" : st.minM < 0.1 ? "0<small> m</small>" : "+" + fmt(st.minM, 1) + "<small> m</small>"}</div><div class="k-sub">${Number.isFinite(st.minM) && st.minM < 0.1 ? "un point bas est déjà sous le niveau d'eau voisin, sans écoulement cartographié jusqu'au site" : "point le plus bas de l'emprise, test de sensibilité"}</div></div>
     </div>`;
+}
+
+// ---------- impact financier et plan d'adaptation ----------
+/* Dommages d'une crue, maille par maille (hauteur d'eau du scénario affiché, rehaussement compris) : bâtiments du dépôt,
+   équipements et stocks, surfaces extérieures, bus remisés (répartis sur l'emprise), indisponibilité du dépôt.
+   Ordres de grandeur : toutes les valeurs ci-dessous sont des hypothèses par défaut, modifiables dans la page. */
+const FINP = {
+  bus: 450,     // k€ : valeur d'un bus (parc mixte thermique, hybride, électrique)
+  bat: 1200,    // €/m² de bâtiment : structure, second œuvre, réseaux
+  equip: 800,   // €/m² de bâtiment : équipements d'atelier, stocks de pièces, informatique
+  ext: 60,      // €/m² de surface extérieure : enrobés, clôtures, éclairage, bornes de recharge
+  jour: 40,     // k€ par jour d'indisponibilité du dépôt : bus de location, heures supplémentaires, pénalités, recettes perdues
+  alertes: 3,   // alertes crue ou pluie-inondation par an déclenchant le plan (vigilance orange)
+  taux: 4,      // % : taux d'actualisation des investissements
+};
+const NBUS = { brunet: 140, bregaillon: 110, "sainte-musse": 60 }; // bus remisés par site : valeurs fictives, à renseigner
+const DD = {  // taux de dommage selon la hauteur d'eau (m)
+  bat: [[0, 0], [0.5, 0.32], [1, 0.54], [1.5, 0.66], [2, 0.76], [3, 0.88], [4, 0.94], [5, 0.98], [6, 1]], // bâtiments (JRC, comme la carte)
+  equip: [[0, 0], [0.1, 0.1], [0.3, 0.3], [0.5, 0.5], [1, 0.75], [1.5, 0.9], [2, 1]],                       // équipements et stocks, plus sensibles
+  ext: [[0, 0], [0.25, 0.1], [0.5, 0.2], [1, 0.35], [2, 0.5]],                                              // voiries, clôtures, éclairage
+  bus: [[0, 0], [0.15, 0], [0.3, 0.2], [0.5, 0.5], [0.8, 1]],                                               // plancher, moteur, batteries : perte totale vers 0,8 m
+};
+const PLAN = { // mesures d'adaptation : coûts indicatifs, à remplacer par des devis
+  boudins: { label: "Boudins anti-inondation amovibles", hauteurs: [0.5, 0.8, 1.2], cout: { 0.5: 350, 0.8: 550, 1.2: 900 }, pose: 5, fiab: 0.8, vie: 15, entretien: 0.03 },
+  muret: { label: "Muret ou clôture étanche, batardeaux aux portails", hauteurs: [0.5, 1, 1.5], cout: { 0.5: 900, 1: 1400, 1.5: 2000 }, vie: 40, entretien: 0.01 },
+  evac: { label: "Évacuation préventive des bus", reussite: 0.8, parBus: 0.15, fixe: 8 },
+  elev: { label: "Mise hors d’eau des équipements sensibles", cout: 150, h: 1, gain: 0.8, vie: 25 },
+};
+const plan = { boudins: false, hB: 0.8, muret: false, hM: 1, evac: false, elev: false };
+const T_RET = [[0, 20], [1, 100], [3, 1000]]; // scénarios pris pour la moyenne annuelle : fréquente (20 ans), moyenne (100 ans), extrême (1 000 ans)
+const pwl = (bp, x) => { if (x <= bp[0][0]) return bp[0][1]; for (let k = 1; k < bp.length; k++) if (x <= bp[k][0]) { const [x0, y0] = bp[k - 1], [x1, y1] = bp[k]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return bp[bp.length - 1][1]; };
+const keur = v => v >= 999500 ? fmt(v / 1e6, v >= 9.95e6 ? 0 : 1) + " M€" : fmt(v / 1000, v > 0 && v < 9500 ? 1 : 0) + " k€";
+const annuite = (capex, vie) => { const r = FINP.taux / 100; return r ? capex * r / (1 - Math.pow(1 + r, -vie)) : capex / vie; };
+for (const S of D.sites) { // linéaire de l'emprise (m), surface bâtie (m²), valeur des bus
+  S.perim = S.emprise.reduce((s, rs) => { const r = rs[0]; let l = 0; for (let q = 0; q < r.length; q += 2) l += Math.hypot(r[(q + 2) % r.length] - r[q], r[(q + 3) % r.length] - r[q + 1]) / 10; return s + l; }, 0);
+  S.lin = Math.round(S.perim / 10) * 10;
+  S.batArea = S.mask.reduce((s, m) => s + (m >= 2 ? 1 : 0), 0) * S.res * S.res;
+  S.nbus = NBUS[S.id] ?? 50;
+}
+function depthAt(S, sc, k, delta) {
+  const g = sc.grid[k], mg = sc.marge[k];
+  if (g > 0) return D.hauteurs[g] + delta;
+  return mg < SENS_MAX && mg / 10 < delta ? delta - mg / 10 : 0;
+}
+function damage(S, si, delta, opt = {}) { // dommages d'un événement (en €), sans protection périmétrique
+  const sc = S.scen[si], cell = S.res * S.res, ev = PLAN.evac, el = PLAN.elev;
+  let bat = 0, equip = 0, ext = 0, busDR = 0, busHit = 0, siteC = 0, batC = 0, batDR = 0, hmax = 0;
+  for (let k = 0; k < S.mask.length; k++) {
+    const m = S.mask[k]; if (!m) continue;
+    siteC++;
+    const h = depthAt(S, sc, k, delta); if (h > hmax) hmax = h;
+    if (h <= 0) continue;
+    if (m >= 2) {
+      const d = pwl(DD.bat, h); batC++; batDR += d; bat += cell * FINP.bat * d;
+      equip += cell * FINP.equip * pwl(DD.equip, h) * (opt.elev && h <= el.h ? 1 - el.gain : 1);
+    } else ext += cell * FINP.ext * pwl(DD.ext, h);
+    const db = pwl(DD.bus, h); busDR += db; if (db > 0) busHit++;
+  }
+  const nb = S.batArea / (S.res * S.res);
+  busDR /= Math.max(1, siteC); batDR /= Math.max(1, nb);
+  const busKept = opt.evac ? 1 - ev.reussite : 1;                    // bus évacués à temps : hors d'atteinte
+  const bus = S.nbus * FINP.bus * 1000 * busDR * busKept;
+  const days = hmax > 0.03 ? 2 + 30 * Math.max(batDR, busDR * busKept) : 0;
+  const expl = days * FINP.jour * 1000;
+  return { bat, equip, ext, bus, expl, days, hmax, nbus: Math.round(S.nbus * busHit / Math.max(1, siteC) * busKept), total: bat + equip + ext + bus + expl };
+}
+function withPlan(S, si, delta) { // espérance des dommages avec le plan : protection périmétrique tenue ou non
+  const d = damage(S, si, delta, { elev: plan.elev, evac: plan.evac }), hM = plan.muret ? plan.hM : 0, hB = plan.boudins ? plan.hB : 0;
+  let pProt = 0, how = "";
+  if (d.hmax > 0.03) {
+    if (hM && d.hmax <= hM) { pProt = 1; how = "muret"; }
+    else if (hB && d.hmax <= hB) { pProt = PLAN.boudins.fiab; how = "boudins"; }
+  }
+  const k = 1 - pProt, out = {};
+  for (const f of ["bat", "equip", "ext", "bus", "expl", "days", "total"]) out[f] = d[f] * k;
+  const pose = hB && d.hmax > 0.03 ? PLAN.boudins.pose * 1000 : 0; // mise en place des boudins lors de l'événement
+  out.total += pose; out.pose = pose; out.hmax = d.hmax; out.pProt = pProt; out.how = how; out.over = !!(hM || hB) && d.hmax > Math.max(hM, hB); out.nbus = Math.round(d.nbus * k);
+  return out;
+}
+function ead(fn) { // dommages annuels moyens : intégrale sur la probabilité annuelle, de la crue de 10 ans (sans dommage) à la crue de 1 000 ans
+  const [f, m, e] = T_RET.map(([si]) => fn(si).total);
+  return f / 2 * 0.05 + (f + m) / 2 * 0.04 + (m + e) / 2 * 0.009 + e * 0.001;
+}
+function planCost(S) { // investissement et coût annuel (annuité, entretien, alertes)
+  const B = PLAN.boudins, Mu = PLAN.muret, E = PLAN.evac, El = PLAN.elev, items = [];
+  if (plan.boudins) { const c = S.lin * B.cout[plan.hB]; items.push({ l: `Boudins ${fmt(plan.hB, 1)} m sur ${fmt(S.lin)} m`, capex: c, an: annuite(c, B.vie) + c * B.entretien + FINP.alertes * B.pose * 1000 }); }
+  if (plan.muret) { const c = S.lin * Mu.cout[plan.hM]; items.push({ l: `Muret ${fmt(plan.hM, 1)} m sur ${fmt(S.lin)} m`, capex: c, an: annuite(c, Mu.vie) + c * Mu.entretien }); }
+  if (plan.evac) items.push({ l: `Évacuation de ${S.nbus} bus, ${fmt(FINP.alertes)} alertes par an`, capex: 0, an: E.fixe * 1000 + FINP.alertes * S.nbus * E.parBus * 1000 });
+  if (plan.elev) { const c = S.batArea * El.cout; items.push({ l: `Équipements surélevés sur ${m2(S.batArea)}`, capex: c, an: annuite(c, El.vie) }); }
+  return { items, capex: items.reduce((s, x) => s + x.capex, 0), an: items.reduce((s, x) => s + x.an, 0) };
+}
+function renderFin() {
+  const S = D.sites[state.site], si = state.scen, dl = state.delta, sc = D.scenarios[si];
+  const d0 = damage(S, si, dl), d1 = withPlan(S, si, dl), any = plan.boudins || plan.muret || plan.evac || plan.elev;
+  const e0 = ead(x => damage(S, x, dl)), e1 = ead(x => withPlan(S, x, dl)), pc = planCost(S), avoided = e0 - e1, net = avoided - pc.an;
+  const row = (l, a, b, sub) => `<tr><td>${l}${sub ? `<small>${sub}</small>` : ""}</td><td>${keur(a)}</td>${any ? `<td>${keur(b)}</td>` : ""}</tr>`;
+  const ev = `${sc.nom}${dl > 0 ? `, eau +${fmt(dl, 1)} m` : ""}`;
+  const verdict = !e0
+    ? `Aucun dommage aux crues cartographiées${dl > 0 ? " même avec l’eau rehaussée" : ""} : le dépôt reste hors d’eau, un plan d’adaptation ne se justifie pas face à ces scénarios. Rehaussez l’eau pour tester un ruissellement ou une crue plus forte.`
+    : !any ? `Dommages annuels moyens de ${keur(e0)}. Cochez des mesures d’adaptation pour mesurer les coûts évités.`
+    : `Le plan évite ${keur(avoided)} de dommages par an pour un coût annuel de ${keur(pc.an)} : ${net >= 0 ? `<b>bénéfice net de ${keur(net)} par an</b>` : `<b>coût net de ${keur(-net)} par an</b>`} (ratio bénéfice/coût ${fmt(pc.an ? avoided / pc.an : 0, 2)}).`;
+  const m = (key, extra, sub) => `<label class="m"><input type="checkbox" data-plan="${key}"${plan[key] ? " checked" : ""}><span>${PLAN[key].label}</span>${extra || "<span></span>"}<small>${sub}</small></label>`;
+  const hSel = (key, list) => `<select data-h="${key}" aria-label="Hauteur">${list.map(h => `<option value="${h}"${plan[key] === h ? " selected" : ""}>${fmt(h, 1)} m</option>`).join("")}</select>`;
+  const inp = (k, lab, step = 1) => `<label for="p-${k}">${lab}</label><input type="number" id="p-${k}" data-p="${k}" min="0" step="${step}" value="${k === "nbus" ? S.nbus : k === "lin" ? S.lin : FINP[k]}">`;
+  document.getElementById("fin").innerHTML = `
+    <h2>Impact financier · plan d’adaptation<span class="fict" title="Valeurs par défaut fictives (nombre de bus, valeurs, coûts des mesures) : à remplacer par les données du dépôt et des devis">hypothèses fictives</span></h2>
+    <p class="sub">${ev} · ${S.nbus} bus remisés · valeurs en euros 2026</p>
+    <table class="tbl"><thead><tr><th>Événement affiché</th><th>Sans plan</th>${any ? "<th>Avec plan</th>" : ""}</tr></thead><tbody>
+      ${row("Bâtiments", d0.bat, d1.bat)}
+      ${row("Équipements et stocks", d0.equip, d1.equip)}
+      ${row("Surfaces extérieures", d0.ext, d1.ext)}
+      ${row("Bus", d0.bus, d1.bus, d0.nbus ? `${d0.nbus} bus touchés sans plan${any ? `, ${d1.nbus} avec` : ""}` : "")}
+      ${row("Indisponibilité du dépôt", d0.expl, d1.expl, d0.days ? `${fmt(d0.days)} jours sans plan${any ? `, ${fmt(d1.days)} avec` : ""}` : "")}
+      ${any && d1.pose ? row("Mise en place des boudins", 0, d1.pose) : ""}
+      <tr class="tot"><td>Total de l’événement</td><td>${keur(d0.total)}</td>${any ? `<td>${keur(d1.total)}</td>` : ""}</tr>
+    </tbody></table>
+    ${any && d0.total ? `<p class="sub" style="margin:0">Coûts évités pour cet événement : <b>${keur(d0.total - d1.total)}</b>${d1.over ? " · <b style=\"color:#b3261e\">l’eau passe par-dessus les protections</b>" : d1.how === "boudins" ? ` · boudins tenus dans ${fmt(PLAN.boudins.fiab * 100)} % des cas (mise en place à temps)` : ""}.</p>` : ""}
+    <table class="tbl"><thead><tr><th>Moyenne annuelle</th><th>Par an</th></tr></thead><tbody>
+      <tr><td>Dommages sans plan<small>crues fréquente, moyenne et extrême${dl > 0 ? `, eau +${fmt(dl, 1)} m` : ""}</small></td><td>${keur(e0)}</td></tr>
+      ${any ? `<tr><td>Dommages avec plan</td><td>${keur(e1)}</td></tr><tr><td>Coûts évités</td><td><b>${keur(avoided)}</b></td></tr>
+      <tr><td>Coût du plan<small>investissement ${keur(pc.capex)} sur la durée de vie, entretien et alertes</small></td><td>${keur(pc.an)}</td></tr>` : ""}
+    </tbody></table>
+    <p class="bilan${any && net >= 0 && e0 ? " ok" : ""}">${verdict}</p>
+    <fieldset class="plan"><legend>Plan d’adaptation</legend>
+      ${m("boudins", hSel("hB", PLAN.boudins.hauteurs), `${fmt(PLAN.boudins.cout[plan.hB])} €/ml, posés à chaque alerte ; tiennent si l’eau reste sous leur hauteur et s’ils sont mis en place à temps (${fmt(PLAN.boudins.fiab * 100)} % des cas)`)}
+      ${m("muret", hSel("hM", PLAN.muret.hauteurs), `${fmt(PLAN.muret.cout[plan.hM])} €/ml, protection permanente du linéaire de l’emprise`)}
+      ${m("evac", "", `${fmt(PLAN.evac.reussite * 100)} % des bus mis à l’abri hors zone inondable sur alerte ; ${fmt(PLAN.evac.parBus * 1000)} € par bus et par alerte`)}
+      ${m("elev", "", `armoires électriques, bornes, stocks et machines surélevés à ${fmt(PLAN.elev.h, 0)} m : dommages aux équipements −${fmt(PLAN.elev.gain * 100)} % sous ${fmt(PLAN.elev.h, 0)} m d’eau ; ${fmt(PLAN.elev.cout)} €/m² bâti`)}
+    </fieldset>
+    <details><summary>Hypothèses (modifiables)</summary>
+      <div class="hyp">${inp("nbus", "Bus remisés sur le site")}${inp("bus", "Valeur d’un bus (k€)", 10)}${inp("bat", "Bâtiments (€/m²)", 50)}${inp("equip", "Équipements et stocks (€/m² bâti)", 50)}${inp("ext", "Surfaces extérieures (€/m²)", 5)}${inp("jour", "Journée d’indisponibilité (k€)", 5)}${inp("alertes", "Alertes par an")}${inp("lin", "Linéaire à protéger (m)", 10)}${inp("taux", "Taux d’actualisation (%)", 0.5)}</div>
+      <p class="sub" style="margin-top:8px">Taux de dommage selon la hauteur d’eau inspirés des courbes du JRC ; bus hors d’usage à partir de 0,8 m d’eau ; indisponibilité : 2 jours + 30 jours × taux de dommage. Moyenne annuelle : crues de 20, 100 et 1 000 ans. Linéaire par défaut : contour de l’emprise (${fmt(S.perim)} m).</p>
+    </details>`;
+  const fin = document.getElementById("fin");
+  fin.querySelectorAll("[data-plan]").forEach(c => c.onchange = () => { plan[c.dataset.plan] = c.checked; refresh(false); });
+  fin.querySelectorAll("[data-h]").forEach(c => c.onchange = () => { plan[c.dataset.h] = +c.value; refresh(false); });
+  fin.querySelectorAll("[data-p]").forEach(c => c.onchange = () => {
+    const v = Math.max(0, +c.value || 0), k = c.dataset.p;
+    if (k === "nbus") S.nbus = Math.round(v); else if (k === "lin") S.lin = v; else FINP[k] = v;
+    const open = fin.querySelector("details").open; refresh(false); fin.querySelector("details").open = open;
+  });
 }
 
 function renderLocator() {
@@ -468,20 +636,22 @@ function buildSite(S) {
 
   // eau : même grille, hauteur et couleur calculées dans le shader
   const wg = gridGeometry(S, Y);
-  const dA = new Float32Array(n * n), mA = new Float32Array(n * n);
-  wg.setAttribute("d", new THREE.BufferAttribute(dA, 1)); wg.setAttribute("mg", new THREE.BufferAttribute(mA, 1));
+  const dA = new Float32Array(n * n), mA = new Float32Array(n * n), inA = new Float32Array(n * n);
+  for (let k = 0; k < n * n; k++) inA[k] = S.mask[k] ? 1 : 0; // maille dans l'emprise : protégée par les boudins ou le muret
+  wg.setAttribute("d", new THREE.BufferAttribute(dA, 1)); wg.setAttribute("mg", new THREE.BufferAttribute(mA, 1)); wg.setAttribute("ins", new THREE.BufferAttribute(inA, 1));
   const waterMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { uProg: { value: 1 }, uDelta: { value: 0 }, uEx: { value: EX }, uTime: { value: 0 },
+    uniforms: { uProg: { value: 1 }, uDelta: { value: 0 }, uEx: { value: EX }, uTime: { value: 0 }, uProt: { value: 0 },
       c1: { value: new THREE.Color(0xafe1fa) }, c2: { value: new THREE.Color(0x62b6e8) }, c3: { value: new THREE.Color(0x2a86cc) }, c4: { value: new THREE.Color(0x1b4fa6) }, c5: { value: new THREE.Color(0x0a0082) },
       cs: { value: new THREE.Color(0xd72864) } },
     vertexShader: `
-      attribute float d; attribute float mg; uniform float uProg, uDelta, uEx;
+      attribute float d; attribute float mg; attribute float ins; uniform float uProg, uDelta, uEx, uProt;
       varying float vD; varying float vS; varying vec3 vW;
       void main() {
         float tri = d > 0.0 ? d + uDelta : 0.0;
         float sens = (d <= 0.0 && mg < 25.0) ? uDelta - mg : 0.0;
         float h = max(tri, sens) * uProg;
+        if (ins > 0.5 && uProt > 0.5) { h = 0.0; tri = 0.0; sens = 0.0; } // emprise protégée : l'eau reste dehors
         vD = h; vS = (uDelta > 0.0 && sens > tri) ? 1.0 : 0.0;
         vec3 p = position; p.y += h * uEx + 0.15;
         vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz;
@@ -521,7 +691,44 @@ function buildSite(S) {
     wg.attributes.d.needsUpdate = true; wg.attributes.mg.needsUpdate = true;
   }
   function setPhoto(on) { terrainMat.map = on ? photo : maq; terrainMat.needsUpdate = true; }
-  return { group, setScenario, setPhoto, colorBuildings, waterMat, labels, S };
+
+  // protections du plan d'adaptation, le long de l'emprise : muret (gris) et boudins (orange), à leur hauteur réelle (× exagération)
+  const rings = S.emprise.map(rs => {
+    const r = rs[0], pts = [];
+    for (let q = 0; q < r.length; q += 2) {
+      const a = [r[q] / 10, r[q + 1] / 10], b = [r[(q + 2) % r.length] / 10, r[(q + 3) % r.length] / 10], steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let s = 0; s < steps; s++) { const x = a[0] + (b[0] - a[0]) * s / steps, y = a[1] + (b[1] - a[1]) * s / steps; pts.push([x, y, sampleLocal(S, x, y) * EX]); }
+    }
+    return pts;
+  });
+  const prot = new THREE.Group(); group.add(prot);
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x9a958c, roughness: .9, side: THREE.DoubleSide });
+  const tubeMat = new THREE.MeshStandardMaterial({ color: 0xe8730c, roughness: .55, emissive: 0x5a2400, emissiveIntensity: .25 });
+  function setBarrier(hM, hB) {
+    prot.children.slice().forEach(o => { o.geometry.dispose(); prot.remove(o); });
+    for (const pts of rings) {
+      if (hM > 0) {
+        const pos = [], idx = [];
+        pts.concat([pts[0]]).forEach(([x, y, g], q) => { pos.push(x, g, -y, x, g + hM * EX, -y); if (q) { const a = 2 * (q - 1); idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } });
+        const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+        const wall = new THREE.Mesh(geo, wallMat); wall.castShadow = true; prot.add(wall);
+      }
+      if (hB > 0) { // boudin posé au sol : hauteur réelle (× exagération), largeur doublée pour rester visible vu de loin
+        const r = hB / 2 * EX, curve = new THREE.CatmullRomCurve3(pts.map(([x, y, g]) => new THREE.Vector3(x, g + r, -y)), true, "catmullrom", 0);
+        const segs = pts.length * 2, tube = new THREE.Mesh(new THREE.TubeGeometry(curve, segs, 1, 10, true), tubeMat); tube.castShadow = true;
+        // section de rayon 1 autour de la courbe, aplatie : r en hauteur, 2 r en largeur (11 sommets par section, comme TubeGeometry)
+        const pos = tube.geometry.attributes.position, c = new THREE.Vector3(), p = new THREE.Vector3();
+        for (let v = 0; v < pos.count; v++) {
+          curve.getPointAt(Math.min(segs, Math.floor(v / 11)) / segs, c); p.fromBufferAttribute(pos, v).sub(c);
+          pos.setXYZ(v, c.x + p.x * 2 * r, c.y + p.y * r, c.z + p.z * 2 * r);
+        }
+        pos.needsUpdate = true; tube.geometry.computeVertexNormals();
+        prot.add(tube);
+      }
+    }
+  }
+  function setProtected(on) { waterMat.uniforms.uProt.value = on ? 1 : 0; }
+  return { group, setScenario, setPhoto, colorBuildings, waterMat, labels, S, setBarrier, setProtected };
 }
 
 function mkLabel(cls, text) { const d = document.createElement("div"); d.className = "lab " + cls; d.textContent = text; return d; }
@@ -558,10 +765,19 @@ function refresh(animate) {
     current.setScenario(state.scen);
     current.setPhoto(state.photo);
     current.waterMat.uniforms.uDelta.value = state.delta;
-    current.colorBuildings(stats(current.S, state.scen, state.delta).bats);
+    // protections : l'eau reste hors de l'emprise si elle ne dépasse pas la hauteur du muret ou des boudins
+    const st = stats(current.S, state.scen, state.delta), hM = plan.muret ? plan.hM : 0, hB = plan.boudins ? plan.hB : 0;
+    const held = (hM || hB) && st.hmax <= Math.max(hM, hB);
+    const bk = `${state.site}|${hM}|${hB}`;
+    if (current.barrierKey !== bk) { current.setBarrier(hM, hB); current.barrierKey = bk; }
+    current.setProtected(held);
+    current.colorBuildings(held ? new Set() : st.bats);
+    const lg = document.getElementById("leg-plan");
+    lg.hidden = !(hM || hB);
+    lg.innerHTML = (hM ? `<span class="mr"></span>Muret ${fmt(hM, 1)} m ` : "") + (hB ? `<span class="bd"></span>Boudins ${fmt(hB, 1)} m` : "") + (held && st.hmax > 0.03 ? " · l’eau reste dehors" : (hM || hB) && st.hmax > Math.max(hM, hB) ? " · <b>débordés</b>" : "");
     if (animate) startRise(1400);
   }
-  renderCard(); renderLocator();
+  renderCard(); renderFin(); renderLocator();
 }
 
 let rise = null;

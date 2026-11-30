@@ -117,6 +117,13 @@ async def run(page_path: Path, chrome: str | None, shot: Path | None) -> int:
                   fiche: document.getElementById('d-body').textContent.includes('Fiche identité') }; }""")
             if not res["n"] or res["vis"] != res["n"] or res["bad"] or res["pays"] != [pays] or not res["fiche"]:
                 failures.append(f"aléa {hz} : {res} (attendu : réseaux de {pays} seulement, tous calculés, fiche identité affichée)")
+        await page.click('#hazards button[data-h="wildfire"]')
+        await page.wait_for_timeout(1000)
+        wf = await page.evaluate("[!!wfCountyLayer && map.hasLayer(wfCountyLayer), !!wfFireLayer && map.hasLayer(wfFireLayer), WILDFIRE.feux.length]")
+        if not (wf[0] and wf[1] and wf[2] > 100):
+            failures.append(f"feux de forêt : zones de feu probable affichées={wf[0]}, grands feux affichés={wf[1]}, {wf[2]} feux historiques")
+        await page.click('#hazards button[data-h="seismic"]')
+        await page.wait_for_timeout(800)
         if await page.evaluate("NETWORKS.filter((_, i) => SEIS_BY[i]).length") != 1 or not await page.evaluate("!!seisLayer"):
             failures.append("séisme : attendu sur le seul réseau Autolinee Toscane, avec le calque des zones")
         await page.click('#hazards button[data-h="social"]')
